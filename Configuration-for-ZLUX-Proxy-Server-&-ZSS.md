@@ -1,0 +1,96 @@
+# Configuration File
+The ZLUX Proxy Server and ZSS rely on many required or optional parameters to run, which includes setting up networking, deployment directories, plugin locations, and more. 
+
+For convenience, the Proxy server and ZSS read from a JSON file with a common structure. ZSS reads this directly as a startup argument, while the ZLUX Proxy Server as defined in the [zlux-proxy-server](https://github.com/zowe/zlux-proxy-server) repository accepts several parameters which are intended to be read from a JSON file through an implementer of the server, such the example provided in the [zlux-example-server](https://github.com/zowe/zlux-example-server) repository, namely the [js/zluxServer.js](https://github.com/zowe/zlux-example-server/blob/master/js/zluxServer.js) file. This file accepts a JSON file that specifies most if not all parameters needed, but some other parameters can be provided via flags if desired. 
+
+An example JSON file can be found within the [zlux-example-server](https://github.com/zowe/zlux-example-server), at [config/zluxserver.json](https://github.com/zowe/zlux-example-server/blob/master/config/zluxserver.json).
+
+**NOTE: All examples within are based off of the *zlux-example-server* repository.**
+
+## Network configuration
+**Attributes listed here are to be defined within the server's JSON configuration file**
+The ZLUX server can be accessed over HTTP and/or HTTPS, provided it has been configured for either. 
+
+### HTTP
+To configure the server for HTTP, define an attribute *http* within the top-level *node* attribute. Then, define the following within *http*:
+- *port*: An integer parameter for the TCP port that the server will listen on. Can be 80 or a value between 1024-65535.
+
+### HTTPS
+For HTTPS, a few parameters are required. First, define an attribute *https* within the top-level *node* attribute. Then, define the following within *https*:
+- *port*: An integer parameter for the TCP port that the server will listen on. Can be 443 or a value between 1024-65535.
+- *certificates*: An array of strings which are paths to PEM format HTTPS certificate files.
+- *keys*: An array of strings which are paths to PEM format HTTPS key files.
+- *pfx*: A string which is a path to a PFX file which must contain certificates, keys, and optionally Certificate Authorities.
+- *certificateAuthorities* (Optional): An array of strings which are paths to certificate authorities files.
+- *certificateRevocationLists* (Optional): An array of strings which are paths to certificate revocation list (CRL) files.
+
+**NOTE: When using HTTPS, you must specify *pfx*, or both *certificates* and *keys*.**
+
+### Network example
+In our example configuration, you can see we've specified both HTTP and HTTPS:
+
+```
+  "node": {
+    "https": {
+      "port": 8544,
+      //pfx (string), keys, certificates, certificateAuthorities, and certificateRevocationLists are all valid here.
+      "keys": ["../deploy/product/ZLUX/serverConfig/server.key"],
+      "certificates": ["../deploy/product/ZLUX/serverConfig/server.cert"]
+    },
+    "http": {
+      "port": 8543
+    }
+  }
+```
+## Deploy configuration
+When running, the ZLUX Proxy server will access the server's settings and read/modify the contents of its resource storage.
+All of this data is stored within the Deploy folder heirarchy, which is spread out into a few scopes:
+- Product: The contents of this folder are not meant to be modified, but used as defaults for a product.
+- Site: The contents of this folder are intended to be shared across multiple ZLUX Proxy server instances, perhaps on a network drive
+- Instance: This folder represents the broadest scope of data within the given ZLUX Proxy server instance
+- Group: Multiple users can be associated into one group, so that settings are shared among them
+- User: When authenticated, users have their own settings & storage for the Apps that they use
+
+These directories dictate where the [Configuration Dataservice](https://github.com/zowe/zlux/wiki/Configuration-Dataservice) will store content.
+
+### Deploy example
+```
+// All paths relative to zlux-example-server/js or zlux-example-server/bin
+// In real installations, these values will be configured during the install.
+  "rootDir":"../deploy",
+  "productDir":"../deploy/product",
+  "siteDir":"../deploy/site",
+  "instanceDir":"../deploy/instance",
+  "groupsDir":"../deploy/instance/groups",
+  "usersDir":"../deploy/instance/users"
+
+```
+
+## App configuration
+This section does not cover any dynamic runtime inclusion of Apps, but rather Apps defined in advance.
+In the configuration file, a directory can be specified which contains JSON files which tell the server what App is to be included and where to find it on disk. The backend of these Apps use the Server's Plugin structure, so much of the server-side references to Apps use the term Plugin.
+
+To include Apps, be sure to define the location of the Plugins directory in the configuration file, via the top-level attribute *pluginsDir*
+
+**NOTE: In this example, the directory for these JSON files is [/plugins](https://github.com/zowe/zlux-example-server/tree/master/plugins). Yet, in order to separate configuration files from runtime files, the *zlux-example-server* repository copies the contents of this folder into /deploy/instance/ZLUX/plugins. So, the example configuration file uses the latter directory.**
+
+### Plugins directory example
+```
+// All paths relative to zlux-example-server/js or zlux-example-server/bin
+// In real installations, these values will be configured during the install.
+//...
+  "pluginsDir":"../deploy/instance/ZLUX/plugins",
+```
+
+## Logging configuration
+[See logger documentation](https://github.com/zowe/zlux/wiki/Logging#server-startup-logging-configuration)
+
+## ZSS Configuration
+When running ZSS, it will require a JSON configuration file similar or the same as the one used for the ZLUX Proxy server. The attributes that are needed for ZSS, at minimum, are:*rootDir*, *productDir*, *siteDir*, *instanceDir*, *groupsDir*, *usersDir*, *pluginsDir* and **zssPort**. All of these attributes have the same meaning as described above for the Proxy server, but if the Proxy server and ZSS are not run from the same location, then these directories may be different if desired.
+
+The one attribute that is specific to ZSS however is **zssPort**. This is the TCP port which ZSS will listen on to be contacted by the ZLUX server. Define this in the configuration file as a value between 1024-65535.
+
+### Connecting ZLUX Proxy server to ZSS
+When running the ZLUX Proxy server, simply specify a few flags to declare which ZSS instance ZLUX will proxy ZSS requests to:
+- *-h*: Declares the host where ZSS can be found. Use as "-h \<hostname\>" 
+- *-P*: Declares the port at which ZSS is listening. Use as "-P \<port\>"
