@@ -1,1 +1,17 @@
-Welcome to the zlux wiki!
+This Wiki describes the App & App server components of Zowe. It covers configuration parameters, filesystem layout, and framework objects for developers.
+Different subjects may appeal to different audiences.
+
+If you are administrating Apps, check out:
+* [Server Configuration](https://github.com/zowe/zlux/wiki/Configuration-for-zLUX-Proxy-Server-&-ZSS)
+* [User Settings & Defaults](https://github.com/zowe/zlux/wiki/Configuration-Dataservice)
+* [Logging](https://github.com/zowe/zlux/wiki/Logging)
+
+If you are developing Plugins (such as Apps) or working with Apps, check out:
+* [Plugin Definition](https://github.com/zowe/zlux/wiki/Zlux-Plugin-Definition-&-Structure)
+* [Plugin Filesystem Layout](https://github.com/zowe/zlux/wiki/ZLUX-App-filesystem-structure)
+* [App Dataservice Framework](https://github.com/zowe/zlux/wiki/ZLUX-Dataservices)
+* [App web content Framework](https://github.com/zowe/zlux/wiki/Virtual-Desktop-&-Window-Management)
+* [Storing & Retrieving Settings](https://github.com/zowe/zlux/wiki/Configuration-Dataservice)
+* [Logging](https://github.com/zowe/zlux/wiki/Logging)
+* [URI Broker](https://github.com/zowe/zlux/wiki/URI-Broker)
+* [Error Reporting UI](https://github.com/zowe/zlux/wiki/error-reporting-ui)
