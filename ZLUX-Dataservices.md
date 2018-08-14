@@ -1,0 +1,72 @@
+Dataservices are a dynamic component of the backend of a ZLUX App. These are optional, as the proxy server may only serve static content for a particular App. However, when included in an App, a dataservice defines a URL space for which the server will execute the extensible code from the App. Primarily, dataservices are intended to be used to create REST APIs and Websocket channels.
+
+## Defining a Dataservice
+Let's find out more about Dataservices by observing a simple App: [sample-app](https://github.com/zowe/sample-app)
+Within this repository, you'll find a file in the top directory, **pluginDefinition.json**. Each ZLUX App requires this file, as it defines how the server will register and use the backend of an App, called a Plugin in the terminology of the proxy server.
+
+Within this JSON, there's a top level attribute, **dataServices**.
+```
+  "dataServices": [
+    {
+      "type": "router",
+      "name": "hello",
+      "serviceLookupMethod": "external",
+      "fileName": "helloWorld.js",
+      "routerFactory": "helloWorldRouter",
+      "dependenciesIncluded": true
+    }
+  ]
+```
+### Dataservices defined in pluginDefinition
+The following attributes are valid for each dataservice in the dataServices array:
+* **type**: Valid values are either "router" or "service".
+  - **router**: Router dataservices are those which will run under the proxy server, and utilize ExpressJS Routers for attaching actions to URLs & Methods.
+  - **service**: Service dataservices are those which will run under ZSS, and utilize the API of ZSS dataservices for attaching actions to URLs & Methods. TODO: Wiki page covering the ZSS API
+- **name**: The name of the service which must be unique per pluginDefinition.json file. This name is used to refer to the dataservice during logging, but also is used in construction of the URL space that the dataservice will occupy.
+- **serviceLookupMethod**: This should be "external" unless otherwise instructed.
+- **fileName**: This is the name of the file that is the entry point for construction of the dataservice, relative to the App's /lib folder. In the case of sample-app, you'll see that upon transpilation of the typescript code, javascript files are placed into /lib.
+- **routerFactory (Optional)**: When using a dataservice of type Router, the dataservice will be included in the proxy server via a require() statement. If the dataservice's exports are set up such that the Router is provided via a factory of a particular name, then you must state the name of the exported factory here.
+- **dependenciesIncluded**: Must be **true** for anything in pluginDefinition.json. This is only false when adding dataservices to the server dynamically.
+
+## Dataservice API
+The API for a dataservice can be broken down into 4 categories: Router-based or ZSS-based, and Websocket or not.
+So, let's take a look at each category.
+
+**Note: Each Router dataservice can safely import express, express-ws & bluebird without needing the modules present, as these modules exist in the proxy server's directory and the NODE_MODULES environment variable can include this directory.**
+
+### Router-based Dataservices
+#### HTTP/REST Router Dataservices
+Router-based dataservices must return a (bluebird) Promise that resolves to an ExpressJS router upon success.
+Check the ExpressJS guide on use of Router middleware to see the full capabilities this provides: [Using Router Middleware](http://expressjs.com/en/guide/using-middleware.html#middleware.router)
+
+Because of the nature of Router middleware, the dataservice need only specify URLs steming from a root '/' path, as the paths specified in the router will later be prepended with the unique URL space of the dataservice.
+
+The Promise for the Router can either be within a Factory export function, as mentioned in the pluginDefinition spec for **routerFactory** above, or by the module constructor.
+
+Example: [Sample App backend](https://github.com/zowe/sample-app/blob/master/nodeServer/ts/helloWorld.ts)
+
+#### Websocket Router Dataservices
+ExpressJS routers are fairly flexible, so the contract to create the Router for Websockets is not significantly different.
+Here, we are using [express-ws](https://www.npmjs.com/package/express-ws), which adds websockets via [ws](https://www.npmjs.com/package/ws) to ExpressJS. The two changes you will see between a websocket-based Router and a normal Router is that the method is 'ws', as in `router.ws(<url>,<callback>)`, and that the callback provides the websocket for which you must set up event listeners on.
+Please check the ws and express-ws pages linked above for more detail on how they work, as the API for websocket router dataservices is primarily provided in these packages.
+
+Example: [Terminal proxy](https://github.com/zowe/ZLUX-proxy-server/blob/master/plugins/terminal-proxy/lib/terminalProxy.js#L710)
+
+#### Router Dataservice Context
+Every Router-based dataservice is provided with a Context object on creation that provides definitions of its surroundings and functions that are helpful. This Context object will evolve to include more content over time, but at this point the following items are present in the Context:
+- **serviceDefinition**: The dataservice definition, originally from the pluginDefinition.json file within a plugin.
+- **serviceConfiguration**: An object containing the contents of configuration files, if present. TODO: Describe these files.
+- **logger**: An instance of a ZLUX Logger, which has its component name as the unique name of the dataservice within a plugin.
+- **makeSublogger**: A function to create a ZLUX Logger with a new name which gets appended to the unique name of the dataservice.
+- **addBodyParseMiddleware**: A function which provides common body parsers for HTTP bodies, such as JSON & plaintext.
+- **plugin**: An object that contains more context from the plugin scope. This includes:
+  - **pluginDef**: The contents of the pluginDefinition.json file that this dataservice is a part of.
+  - **server**: An object that contains information about the server's configuration. This includes:
+    - **app**: Information about the product in question. This contains the productCode, such as ZLUX.
+    - **user**: Configuration information of the server, such as what port it is listening on.
+    - **startUp**: TODO
+
+### ZSS-based Dataservices
+#### HTTP/REST ZSS Dataservices
+#### Websocket ZSS Dataservices
+TODO
