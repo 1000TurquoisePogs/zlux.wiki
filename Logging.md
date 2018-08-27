@@ -104,7 +104,7 @@ The App framework provides ways to specify what component loggers you would like
 
 Example:
 ```  
-"logLevel": {
+"logLevels": {
     "com.rs.configjs.data.access": 2,
     //the string given is a regex pattern string, so .* at the end here will cover that service and its subloggers.
     "com.rs.myplugin.myservice.*": 4
