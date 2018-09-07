@@ -26,3 +26,9 @@ The lib directory is where router-type Dataservices are loaded by use in the ZLU
 
 ### web
 The web directory is where the server will serve static content for an App that has included the webContent attribute in its Definition. Typically this directory contains the output of a webpack build. Anything put in this folder can be accessed by a client, so only put content here that is intended to be consumed by clients.
+
+## Documentation
+In order for Zowe servers to pick up documentation to present to UIs, they must be in a uniform place.
+The **/doc** folder of any Plugin can contain at its root any READMEs or documents that an administrator or developer may care about when working with a Plugin for the first time.
+The **/doc/swagger** folder on the other hand, will be used to store .yaml extension Swagger 2.0 files that document the APIs of a Plugin's dataservices if they exist.
+Other folders may exist, such as **/doc/ui** to document help behavior that may be shown in a UI, but is not implemented at this time.
