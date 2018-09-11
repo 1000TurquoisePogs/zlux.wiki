@@ -22,11 +22,20 @@ The following attributes are valid for each dataservice in the dataServices arra
 * **type**: Valid values are either "router" or "service".
   - **router**: Router dataservices are those which will run under the proxy server, and utilize ExpressJS Routers for attaching actions to URLs & Methods.
   - **service**: Service dataservices are those which will run under ZSS, and utilize the API of ZSS dataservices for attaching actions to URLs & Methods. TODO: Wiki page covering the ZSS API
+  - **import**: Used to import a dataservice present in another plugin into the namespace of this plugin, for easy retrieval in your web code via the [URI Broker](https://github.com/zowe/zlux/wiki/URI-Broker).
+  - **external**: Used to set up an endpoint in your plugin's namespace as a proxy for an endpoint on another server.
 - **name**: The name of the service which must be unique per pluginDefinition.json file. This name is used to refer to the dataservice during logging, but also is used in construction of the URL space that the dataservice will occupy.
 - **serviceLookupMethod**: This should be "external" unless otherwise instructed.
 - **fileName**: This is the name of the file that is the entry point for construction of the dataservice, relative to the App's /lib folder. In the case of sample-app, you'll see that upon transpilation of the typescript code, javascript files are placed into /lib.
 - **routerFactory (Optional)**: When using a dataservice of type Router, the dataservice will be included in the proxy server via a require() statement. If the dataservice's exports are set up such that the Router is provided via a factory of a particular name, then you must state the name of the exported factory here.
 - **dependenciesIncluded**: Must be **true** for anything in pluginDefinition.json. This is only false when adding dataservices to the server dynamically.
+#### Import-type specific attributes
+- **sourcePlugin**: The ID of the plugin where the service can be found for an **import** type dataservice.
+- **sourceName**: The name of the dataservice to be found in the source plugin when using an **import** type dataservice.
+- **localName**: The name of the dataservice within your plugin's namespace when using an **import** type dataservice.
+#### External-type specific attributes
+- **urlPrefix**: The prefix to be prepended when making the proxy connection to the external source. For example, if the user tried to access `<your external service>/foo`, but your urlPrefix was `/bar`, then the proxy would make a connection to `<your external destination>/bar/foo`.
+- **isHttps**: Boolean used to tell the server whether to proxy to a destination that is or is not using https instead of http.
 
 ## Dataservice API
 The API for a dataservice can be broken down into 4 categories: Router-based or ZSS-based, and Websocket or not.
