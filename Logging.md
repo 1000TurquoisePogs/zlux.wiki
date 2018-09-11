@@ -100,7 +100,7 @@ Example: You want to set the verbosity of the org.zowe.foo App's dataservice, ba
 The App framework provides ways to specify what component loggers you would like to set default verbosity for, such that you can easily turn logging on or off as an end-user.
 
 ### Server Startup Logging Configuration
-[The server configuration file](https://github.com/zowe/zlux/wiki/Configuration-for-zLUX-Proxy-Server-&-ZSS), allows for specification of default log levels, as a top-level attribute 'logLevel', which takes key-value pairs where the key is a regex pattern for component IDs, and the value is an integer for the log levels.
+[The server configuration file](https://github.com/zowe/zlux/wiki/Configuration-for-zLUX-Proxy-Server-&-ZSS), allows for specification of default log levels, as a top-level attribute **logLevels**, which takes key-value pairs where the key is a regex pattern for component IDs, and the value is an integer for the log levels.
 
 Example:
 ```  
