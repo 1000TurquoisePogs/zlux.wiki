@@ -19,7 +19,7 @@ This returns a JSON list of all Apps present on the server, which can be accesse
 The Virtual Desktop presents a taskbar at the bottom of the page, where it presents each App as an icon with a description. The icon used, and description presented are based off of the App's PluginDefinition's webContent attributes.
 
 # Plugin Management
-Apps can gain insight into the environment they have been spawned in via the Plugin Manager. This should be used to check for if a Plugin is present before acting upon the existence of that Plugin. When the Virtual Desktop is running, the Plugin Manager can be accessed via ```RocketMVD.PluginManager```
+Apps can gain insight into the environment they have been spawned in via the Plugin Manager. This should be used to check for if a Plugin is present before acting upon the existence of that Plugin. When the Virtual Desktop is running, the Plugin Manager can be accessed via ```ZoweZLUX.PluginManager```
 
 The following are functions you may use on the Plugin Manager
 
@@ -49,7 +49,7 @@ Every instance of an App's web content within Zowe is given context and can list
 
 When the Window is created, the App's web content is encapsulated dependant upon its framework type. The following are valid framework types at this time:
 * "angular2": The web content is written in Angular, and packaged with Webpack. App framework objects are given through @injectables and imports.
-* "iframe": The web content can be written using any framework, but is included via an iframe tag. Apps within an iframe can access framework objects through parent.RocketMVD and callbacks.
+* "iframe": The web content can be written using any framework, but is included via an iframe tag. Apps within an iframe can access framework objects through parent.ZoweZLUX and callbacks.
 
 In the case of the Virtual Desktop, this framework-specific wrapping is handled by the [Plugin Manager](zlux-app-manager/virtual-desktop/src/app/plugin-manager)
 
