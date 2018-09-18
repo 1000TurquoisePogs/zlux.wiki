@@ -20,10 +20,10 @@ This object is accessible independent of other frameworks involved such as Angul
 Access the URI Broker via one of two locations:
 
 ## Natively
-**`window.RocketMVD.uriBroker`**
+**`window.ZoweZLUX.uriBroker`**
 
 ## In an iframe
-**`window.parent.RocketMVD.uriBroker`**
+**`window.parent.ZoweZLUX.uriBroker`**
 
 
 
