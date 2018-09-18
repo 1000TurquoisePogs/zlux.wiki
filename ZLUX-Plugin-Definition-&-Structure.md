@@ -83,7 +83,7 @@ In addition to the general web content attributes, when stating that the framewo
 
 It is recommended that startingPage be a relative path rather than an absolute one as the pluginDefinition.json file is intended to be read-only, and therefore would not work well when the hostname of a page has changed.
 
-Within an IFrame, the App still has access to the globals that are used by ZLUX for App-to-app communication: Simply access **window.parent.RocketMVD**.
+Within an IFrame, the App still has access to the globals that are used by ZLUX for App-to-app communication: Simply access **window.parent.ZoweZLUX**.
 
 ## Application Dataservices
 See [Dataservices](https://github.com/zowe/zlux/wiki/ZLUX-Dataservices)
