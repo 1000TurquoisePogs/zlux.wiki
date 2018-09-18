@@ -48,8 +48,9 @@ When an App's icon is clicked on the taskbar, an instance of the App is started 
 Every instance of an App's web content within Zowe is given context and can listen on events about the Viewport and Window it exists within regardless of if the Window Manager implementation utilizes these constructs visually - it is possible to create a Window Manager which only displays 1 App at a time, or to have a drawer-and-panel UI rather than a true windowed UI.
 
 When the Window is created, the App's web content is encapsulated dependant upon its framework type. The following are valid framework types at this time:
-* "angular2": The web content is written in Angular, and packaged with Webpack. App framework objects are given through @injectables and imports.
+* "angular2": The web content is written in Angular, and packaged with Webpack. App framework objects are given through @injectables and imports, as seen in [zlux-app-manager](https://github.com/zowe/zlux-app-manager/blob/master/virtual-desktop/src/pluginlib/inject-resources.ts)
 * "iframe": The web content can be written using any framework, but is included via an iframe tag. Apps within an iframe can access framework objects through parent.ZoweZLUX and callbacks.
+* "react": The web content is written in React, Typescript, and packaged with Webpack. App framework objects are provided via the [ReactMVDResources object](https://github.com/zowe/zlux-app-manager/blob/master/virtual-desktop/src/pluginlib/react-inject-resources.ts)
 
 In the case of the Virtual Desktop, this framework-specific wrapping is handled by the [Plugin Manager](zlux-app-manager/virtual-desktop/src/app/plugin-manager)
 
