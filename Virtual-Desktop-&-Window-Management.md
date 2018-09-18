@@ -19,7 +19,7 @@ This returns a JSON list of all Apps present on the server, which can be accesse
 The Virtual Desktop presents a taskbar at the bottom of the page, where it presents each App as an icon with a description. The icon used, and description presented are based off of the App's PluginDefinition's webContent attributes.
 
 # Plugin Management
-Apps can gain insight into the environment they have been spawned in via the Plugin Manager. This should be used to check for if a Plugin is present before acting upon the existence of that Plugin. When the Virtual Desktop is running, the Plugin Manager can be accessed via ```ZoweZLUX.PluginManager```
+Apps can gain insight into the environment they have been spawned in via the Plugin Manager. This should be used to check for if a Plugin is present before acting upon the existence of that Plugin. When the Virtual Desktop is running, the Plugin Manager can be accessed via ```ZoweZLUX.pluginManager```
 
 The following are functions you may use on the Plugin Manager
 
