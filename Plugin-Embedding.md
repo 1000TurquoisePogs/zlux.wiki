@@ -37,7 +37,7 @@ Everything is ready to start embedding, you just need to know the pluginId that 
       const launchMetadata = null;  
       this.embedActions.createEmbeddedInstance(pluginId, launchMetadata, this.viewContainerRef)  
         .then(embeddedInstance => this.embeddedInstance = embeddedInstance)  
-        .catch(e => console.error(\`couldn't embed plugin ${pluginId} because ${e}\`));
+        .catch(e => console.error(`couldn't embed plugin ${pluginId} because ${e}`));
    }
 
 # How to interact with embedded plugin
