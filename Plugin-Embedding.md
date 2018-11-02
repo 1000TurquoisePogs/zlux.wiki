@@ -48,7 +48,7 @@ If the main component of embedded plugin declares [Input and Output properties](
     @Input() sampleInput: string;
     @Output() sampleOutput: EventEmitter<string> = new EventEmitter<string>();
 
-Obtain a reference to `AppicationManager` in your component constructor[[1|inject-note-ref]]:
+Obtain a reference to `AppicationManager` in your component constructor:
 
     // app.component.ts
     private applicationManager: MVDHosting.ApplicationManagerInterface;
