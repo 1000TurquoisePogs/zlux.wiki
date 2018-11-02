@@ -77,7 +77,7 @@ There is no special API to destroy embedded plugin. If you want to destroy the e
     this.embeddedInstance = null;
 
 # How to style a container for the embedded plugin
-It is hard to give a universal recipe for a container style. At least, the container needs position: "relative" because the embedded plugin may have absolutely positioned elements. Here is sample styles you can start with if your component utilizes flexbox layout:
+It is hard to give a universal recipe for a container style. At least, the container needs `position: "relative"` because the embedded plugin may have absolutely positioned elements. Here is sample styles you can start with if your component utilizes flexbox layout:
 
     // app.component.css
     .container-for-embedded-window {
