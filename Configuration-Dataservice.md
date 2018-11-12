@@ -91,7 +91,7 @@ Each API call includes an example request & response against a hypothetical App:
 ```{
 	"_objectType" : "com.rs.config.resource",
 	"_metadataVersion" : "1.1",
-	"resource" : "org.openmainframe.zowe.codeeditor/USER/sessions/default",
+	"resourceID" : "org.openmainframe.zowe.codeeditor/USER/sessions/default",
 	"contents" : {
 		"_metadataVersion" : "1.1",
 		"_objectType" : "org.openmainframe.zowe.codeeditor.sessions.tabs",
@@ -143,7 +143,7 @@ Each API call includes an example request & response against a hypothetical App:
         {
         	"_objectType" : "com.rs.config.resourceUpdate",
         	"_metadataVersion" : "1.1",
-        	"resource" : "org.openmainframe.zowe.codeeditor/USER/sessions/default",
+        	"resourceID" : "org.openmainframe.zowe.codeeditor/USER/sessions/default",
         	"result" : "Replaced item."
         }
 ```
