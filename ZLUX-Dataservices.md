@@ -37,7 +37,7 @@ The following attributes are valid for each dataservice in the dataServices arra
 - **urlPrefix**: The prefix to be prepended when making the proxy connection to the external source. For example, if the user tried to access `<your external service>/foo`, but your urlPrefix was `/bar`, then the proxy would make a connection to `<your external destination>/bar/foo`.
 - **isHttps**: Boolean used to tell the server whether to proxy to a destination that is or is not using https instead of http.
 
-**Note: External-type dataservices also require specification of the proxied host & port. This is accomplished via making a JSON file, `remote.json`, with attributes **host** and **port**, and placing it within the internal configuration storage for that dataservice. See more about that storage here: https://github.com/zowe/zlux/wiki/Configuration-Dataservice#internal--bootstrapping-use
+**Note: External-type dataservices also require specification of the proxied host & port. This is accomplished via making a JSON file, `remote.json`, with attributes `host` and `port`, and placing it within the internal configuration storage for that dataservice. See more about that storage here: https://github.com/zowe/zlux/wiki/Configuration-Dataservice#internal--bootstrapping-use**
 
 ## Dataservice API
 The API for a dataservice can be broken down into 4 categories: Router-based or ZSS-based, and Websocket or not.
