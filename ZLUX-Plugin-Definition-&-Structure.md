@@ -13,44 +13,56 @@ The server will load valid plugins that are found by the information provided in
 
 # Plugin Definition File
 pluginDefinition.json is the file which describes a plugin. It has varied attributes dependent upon its *pluginType*.
-Consider the pluginDefinition.json from [sample-app](https://github.com/zowe/sample-app):
+Consider the pluginDefinition.json from [sample-app](https://github.com/zowe/sample-angular-app):
 ```
 {
-  "identifier": "com.rs.mvd.myplugin",
-  "apiVersion": "1.0",
-  "pluginVersion": "1.0",
+  "identifier": "org.zowe.zlux.sample.angular",
+  "apiVersion": "1.0.0",
+  "pluginVersion": "1.0.0",
   "pluginType": "application",
   "webContent": {
     "framework": "angular2",
     "launchDefinition": {
-      "pluginShortNameKey": "helloWorldTitle",
-      "pluginShortNameDefault": "Hello World",
+      "pluginShortNameKey": "sampleangular",
+      "pluginShortNameDefault": "Angular Sample",
       "imageSrc": "assets/icon.png"
     },
-    "descriptionKey": "MyPluginDescription",
-    "descriptionDefault": "Base MVD plugin template",
+    "descriptionKey": "sampleangulardescription",
+    "descriptionDefault": "Sample App Showcasing Angular Adapter",
     "isSingleWindowApp": true,
     "defaultWindowStyle": {
-      "width": 400,
-      "height": 300
+      "width": 850,
+      "height": 450
     }
   },
   "dataServices": [
     {
       "type": "router",
       "name": "hello",
-      "serviceLookupMethod": "external",
-      "fileName": "helloWorld.js",
+      "filename": "helloWorld.js",
       "routerFactory": "helloWorldRouter",
-      "dependenciesIncluded": true
+      "dependenciesIncluded": true,
+      "initializerLookupMethod": "external"
     }
-  ]
+  ],
+  "configurationData": {
+    "resources": {
+      "requests": {
+        "aggregationPolicy": "override",
+        "subResources": {
+          "app": {
+            "aggregationPolicy": "override"
+          }
+        }
+      }
+    }
+  }
 }
 ```
 The attributes can be broken down into categories:
 ## General Attributes
 * **identifier**: Every Plugin must have a unique string ID which associates it with a URL space on the server.
-* **apiVersion**: The version number for the pluginDefinition scheme and App/Dataservice requirements. For now, this is 1.0.0.
+* **apiVersion**: The version number for the pluginDefinition scheme and App/Dataservice requirements.
 * **pluginVersion**: The version number of the individual plugin.
 * **pluginType**: A string that states what type of plugin this is. Determines what other attributes are valid in the definition.
   * **application**: Defines the Plugin as an App. Apps are composed of either a collection of web content for presenting in the ZLUX web component (such as the virtual desktop), or a collectionof dataservices (REST & websocket), or both.
@@ -68,7 +80,8 @@ When a Plugin is of *pluginType* application, the following other attributes are
 An App which has the webContent attribute defined will provide content to be shown in a ZLUX web UI.
 The following attributes determine some of this behavior:
 * **framework**: States what type of web framework is used, which determines what other attributes are valid in webContent. 
-  * **angular2**: Defines this App as having an Angular (2+) web framework component. This is the standard for a "native" framework ZLUX App
+  * **angular2**: Defines this App as having an Angular (2+) web framework component.
+  * **react**: Defines this App as having a React web framework component.
   * **iframe**: Defines this App as being external to the native ZLUX web App environment, but instead embedded in an iframe wrapper.
 * **launchDefinition**: An object which details some attributes for presenting the App in a web UI
   * **pluginShortNameDefault**: A string giving a name to the App when i18n is not present. When it is, i18n will be applied by using the **pluginShortNameKey**
@@ -84,6 +97,13 @@ In addition to the general web content attributes, when stating that the framewo
 It is recommended that startingPage be a relative path rather than an absolute one as the pluginDefinition.json file is intended to be read-only, and therefore would not work well when the hostname of a page has changed.
 
 Within an IFrame, the App still has access to the globals that are used by ZLUX for App-to-app communication: Simply access **window.parent.ZoweZLUX**.
+
+## Plugin Definition Schema Revision Notes
+The initial Plugin Definition Schema is version 1.0.0, since then, the following updates have been made
+
+* 1.0.1
+    * Added `webContent.hasComponents` which instructs the App code as to if it needs to load Zowe App Component logic from a `components.js` file, rather than the `main.js` webpack file, for non-iframe Apps.
+    * Added `os` as an object and `os.platform`, and `os.type` as strings to be able to know if a Plugin should be loaded dependent upon the host OS.
 
 ## Application Dataservices
 See [Dataservices](https://github.com/zowe/zlux/wiki/ZLUX-Dataservices)
