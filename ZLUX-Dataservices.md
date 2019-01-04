@@ -10,7 +10,7 @@ Within this JSON, there's a top level attribute, **dataServices**.
     {
       "type": "router",
       "name": "hello",
-      "serviceLookupMethod": "external",
+      "initializerLookupMethod": "external",
       "fileName": "helloWorld.js",
       "routerFactory": "helloWorldRouter",
       "dependenciesIncluded": true
@@ -25,7 +25,7 @@ The following attributes are valid for each dataservice in the dataServices arra
   - **import**: Used to import a dataservice present in another plugin into the namespace of this plugin, for easy retrieval in your web code via the [URI Broker](https://github.com/zowe/zlux/wiki/URI-Broker).
   - **external**: Used to set up an endpoint in your plugin's namespace as a proxy for an endpoint on another server.
 - **name**: The name of the service which must be unique per pluginDefinition.json file. This name is used to refer to the dataservice during logging, but also is used in construction of the URL space that the dataservice will occupy.
-- **serviceLookupMethod**: This should be "external" unless otherwise instructed.
+- **initializerLookupMethod**: This should be "external" unless otherwise instructed.
 - **fileName**: This is the name of the file that is the entry point for construction of the dataservice, relative to the App's /lib folder. In the case of sample-app, you'll see that upon transpilation of the typescript code, javascript files are placed into /lib.
 - **routerFactory (Optional)**: When using a dataservice of type Router, the dataservice will be included in the proxy server via a require() statement. If the dataservice's exports are set up such that the Router is provided via a factory of a particular name, then you must state the name of the exported factory here.
 - **dependenciesIncluded**: Must be **true** for anything in pluginDefinition.json. This is only false when adding dataservices to the server dynamically.
