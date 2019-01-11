@@ -13,7 +13,8 @@ Within this JSON, there's a top level attribute, **dataServices**.
       "initializerLookupMethod": "external",
       "fileName": "helloWorld.js",
       "routerFactory": "helloWorldRouter",
-      "dependenciesIncluded": true
+      "dependenciesIncluded": true,
+      "httpCaching": false
     }
   ]
 ```
@@ -24,11 +25,13 @@ The following attributes are valid for each dataservice in the dataServices arra
   - **service**: Service dataservices are those which will run under ZSS, and utilize the API of ZSS dataservices for attaching actions to URLs & Methods. TODO: Wiki page covering the ZSS API
   - **import**: Used to import a dataservice present in another plugin into the namespace of this plugin, for easy retrieval in your web code via the [URI Broker](https://github.com/zowe/zlux/wiki/URI-Broker).
   - **external**: Used to set up an endpoint in your plugin's namespace as a proxy for an endpoint on another server.
-- **name**: The name of the service which must be unique per pluginDefinition.json file. This name is used to refer to the dataservice during logging, but also is used in construction of the URL space that the dataservice will occupy.
+- **name**: The name of the service which must be unique per pluginDefinition.json file. This name is used to refer to the dataservice during logging, but also is used in construction of the URL space that the dataservice will occupy. **name** is not used for **import** dataservices, see **localName**.
 - **initializerLookupMethod**: This should be "external" unless otherwise instructed.
 - **fileName**: This is the name of the file that is the entry point for construction of the dataservice, relative to the App's /lib folder. In the case of sample-app, you'll see that upon transpilation of the typescript code, javascript files are placed into /lib.
-- **routerFactory (Optional)**: When using a dataservice of type Router, the dataservice will be included in the proxy server via a require() statement. If the dataservice's exports are set up such that the Router is provided via a factory of a particular name, then you must state the name of the exported factory here.
 - **dependenciesIncluded**: Must be **true** for anything in pluginDefinition.json. This is only false when adding dataservices to the server dynamically.
+#### Router-type specific attributes
+- **httpCaching**: Defaults to false. When false, server sets up default values for HTTP headers "Cache-control: no-store" and "Pragma: no-cache". These can be overridden by dataservice code as desired. If **httpCaching** is set to true, the server does not set default values for these headers.
+- **routerFactory (Optional)**: The dataservice will be included in the proxy server via a require() statement. If the dataservice's exports are set up such that the Router is provided via a factory of a particular name, then you must state the name of the exported factory here.
 #### Import-type specific attributes
 - **sourcePlugin**: The ID of the plugin where the service can be found for an **import** type dataservice.
 - **sourceName**: The name of the dataservice to be found in the source plugin when using an **import** type dataservice.
