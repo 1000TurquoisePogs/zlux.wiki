@@ -1,4 +1,4 @@
-The ZLUX App Server [zlux-proxy-server](https://github.com/zowe/zlux-proxy-server) is referred to as such because it enables extensiblity with Apps.
+The ZLUX App Server [zlux-server-framework](https://github.com/zowe/zlux-server-framework) is referred to as such because it enables extensiblity with Apps.
 But in truth, Apps are not the only form of extensibility in the server - Apps are a sub-category of the unit of extensibility in the server: a Plugin.
 
 This page details Plugins, with a focus on Apps which are the most common type.
@@ -6,7 +6,7 @@ This page details Plugins, with a focus on Apps which are the most common type.
 # Locating Plugins
 As mentioned in the server configuration, the server will read from a directory, pluginsDir, at startup.
 Within this directory are a collection of small JSON files. Each JSON file has only two attributes, which serve to locate a Plugin on disk.
-* **location**: This is a directory path relative to the server's executable (such as [zlux-example-server/bin/nodeServer.sh](https://github.com/zowe/zlux-example-server/tree/master/bin)) at which a pluginDefinition.json is expected to be found
+* **location**: This is a directory path relative to the server's executable (such as [zlux-app-server/bin/nodeServer.sh](https://github.com/zowe/zlux-app-server/tree/master/bin)) at which a pluginDefinition.json is expected to be found
 * **identifier**: This is the unique string (Commonly styled as a Java resource) of a Plugin, which must match what is in the pluginDefinition.json
 
 The server will load valid plugins that are found by the information provided in these locating JSONs.
