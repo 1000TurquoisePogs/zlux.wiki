@@ -242,9 +242,9 @@ The currently implemented Aggregation Policies are:
 # Relevant Source Code
 Implementation
 
-  [zlux-proxy-server](https://github.com/zowe/zlux-proxy-server/tree/master/plugins/config/lib/configService.js)
+  [zlux-server-framework](https://github.com/zowe/zlux-server-framework/tree/master/plugins/config/lib/configService.js)
 
 Example code
 
-  [zlux-proxy-server](https://github.com/zowe/zlux-app-manager/tree/master/bootstrap/src/uri/mvd-uri.ts)
+  [zlux-app-manager](https://github.com/zowe/zlux-app-manager/tree/master/bootstrap/src/uri/mvd-uri.ts)
   [VT Terminal App](https://github.com/zowe/vt-ng2/tree/master/src/app/app.component.ts)
