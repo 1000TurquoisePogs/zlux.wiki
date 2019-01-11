@@ -22,7 +22,7 @@ When an App has the webContent attribute in its Definition, the server will serv
 At runtime, a different set of directories are used by the server & client rather than those described for use in the [dev environment](#dev--source-content).
 
 ### lib
-The lib directory is where router-type Dataservices are loaded by use in the ZLUX App server. If the JS files that are loaded from the lib directory require NodeJS modules which are not provided by the server base (modules ZLUX-proxy-server requires are added to NODE_PATH at runtime), then these modules must either be included in lib/node_modules for local directory lookup or be found on the NODE_PATH environment variable. nodeServer/node_modules is not automatically accessed at runtime as it is a dev & build directory.
+The lib directory is where router-type Dataservices are loaded by use in the ZLUX App server. If the JS files that are loaded from the lib directory require NodeJS modules which are not provided by the server base (modules zlux-server-framework requires are added to NODE_PATH at runtime), then these modules must either be included in lib/node_modules for local directory lookup or be found on the NODE_PATH environment variable. nodeServer/node_modules is not automatically accessed at runtime as it is a dev & build directory.
 
 ### web
 The web directory is where the server will serve static content for an App that has included the webContent attribute in its Definition. Typically this directory contains the output of a webpack build. Anything put in this folder can be accessed by a client, so only put content here that is intended to be consumed by clients.
