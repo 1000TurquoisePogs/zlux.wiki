@@ -29,13 +29,16 @@ The following attributes are valid for each dataservice in the dataServices arra
 - **initializerLookupMethod**: This should be "external" unless otherwise instructed.
 - **fileName**: This is the name of the file that is the entry point for construction of the dataservice, relative to the App's /lib folder. In the case of sample-app, you'll see that upon transpilation of the typescript code, javascript files are placed into /lib.
 - **dependenciesIncluded**: Must be **true** for anything in pluginDefinition.json. This is only false when adding dataservices to the server dynamically.
-#### Router-type specific attributes
 - **httpCaching**: Defaults to false. When false, server sets up default values for HTTP headers "Cache-control: no-store" and "Pragma: no-cache". These can be overridden by dataservice code as desired. If **httpCaching** is set to true, the server does not set default values for these headers.
+#### Router-type specific attributes
 - **routerFactory (Optional)**: The dataservice will be included in the proxy server via a require() statement. If the dataservice's exports are set up such that the Router is provided via a factory of a particular name, then you must state the name of the exported factory here.
 #### Import-type specific attributes
 - **sourcePlugin**: The ID of the plugin where the service can be found for an **import** type dataservice.
 - **sourceName**: The name of the dataservice to be found in the source plugin when using an **import** type dataservice.
 - **localName**: The name of the dataservice within your plugin's namespace when using an **import** type dataservice.
+
+**Note: Import-type dataservices cannot at this time override the attributes of the imported dataservice. For example, if the original dataservice had `httpCaching:false`, and the import used `httpCaching:true`, the import's value is ignored and the original value used instead.**
+
 #### External-type specific attributes
 - **urlPrefix**: The prefix to be prepended when making the proxy connection to the external source. For example, if the user tried to access `<your external service>/foo`, but your urlPrefix was `/bar`, then the proxy would make a connection to `<your external destination>/bar/foo`.
 - **isHttps**: Boolean used to tell the server whether to proxy to a destination that is or is not using https instead of http.
