@@ -1,11 +1,11 @@
 # Configuration File
-The ZLUX Proxy Server and ZSS rely on many required or optional parameters to run, which includes setting up networking, deployment directories, plugin locations, and more. 
+The ZLUX App Server and ZSS rely on many required or optional parameters to run, which includes setting up networking, deployment directories, plugin locations, and more. 
 
-For convenience, the Proxy server and ZSS read from a JSON file with a common structure. ZSS reads this directly as a startup argument, while the ZLUX Proxy Server as defined in the [zlux-proxy-server](https://github.com/zowe/zlux-proxy-server) repository accepts several parameters which are intended to be read from a JSON file through an implementer of the server, such the example provided in the [zlux-example-server](https://github.com/zowe/zlux-example-server) repository, namely the [js/zluxServer.js](https://github.com/zowe/zlux-example-server/blob/master/js/zluxServer.js) file. This file accepts a JSON file that specifies most if not all parameters needed, but some other parameters can be provided via flags if desired. 
+For convenience, the App server and ZSS read from a JSON file with a common structure. ZSS reads this directly as a startup argument, while the ZLUX App Server as defined in the [zlux-server-framework](https://github.com/zowe/zlux-server-framework) repository accepts several parameters which are intended to be read from a JSON file through an implementer of the server, such the default provided in the [zlux-app-server](https://github.com/zowe/zlux-app-server) repository, namely the [js/zluxServer.js](https://github.com/zowe/zlux-app-server/blob/master/js/zluxServer.js) file. This file accepts a JSON file that specifies most if not all parameters needed, but some other parameters can be provided via flags if desired. 
 
-An example JSON file can be found within the [zlux-example-server](https://github.com/zowe/zlux-example-server), at [config/zluxserver.json](https://github.com/zowe/zlux-example-server/blob/master/config/zluxserver.json).
+An example JSON file can be found within the [zlux-app-server](https://github.com/zowe/zlux-app-server), at [config/zluxserver.json](https://github.com/zowe/zlux-app-server/blob/master/config/zluxserver.json).
 
-**NOTE: All examples within are based off of the *zlux-example-server* repository.**
+**NOTE: All examples within are based off of the *zlux-app-server* repository.**
 
 ## Network configuration
 **Attributes listed here are to be defined within the server's JSON configuration file**
@@ -43,11 +43,11 @@ In our example configuration, you can see we've specified both HTTP and HTTPS:
   }
 ```
 ## Deploy configuration
-When running, the ZLUX Proxy server will access the server's settings and read/modify the contents of its resource storage.
-All of this data is stored within the Deploy folder heirarchy, which is spread out into a few scopes:
+When running, the ZLUX App server will access the server's settings and read/modify the contents of its resource storage.
+All of this data is stored within the Deploy folder hierarchy, which is spread out into a few scopes:
 - Product: The contents of this folder are not meant to be modified, but used as defaults for a product.
-- Site: The contents of this folder are intended to be shared across multiple ZLUX Proxy server instances, perhaps on a network drive
-- Instance: This folder represents the broadest scope of data within the given ZLUX Proxy server instance
+- Site: The contents of this folder are intended to be shared across multiple ZLUX App server instances, perhaps on a network drive
+- Instance: This folder represents the broadest scope of data within the given ZLUX App server instance
 - Group: Multiple users can be associated into one group, so that settings are shared among them
 - User: When authenticated, users have their own settings & storage for the Apps that they use
 
@@ -55,7 +55,7 @@ These directories dictate where the [Configuration Dataservice](https://github.c
 
 ### Deploy example
 ```
-// All paths relative to zlux-example-server/js or zlux-example-server/bin
+// All paths relative to zlux-app-server/js or zlux-app-server/bin
 // In real installations, these values will be configured during the install.
   "rootDir":"../deploy",
   "productDir":"../deploy/product",
@@ -72,11 +72,11 @@ In the configuration file, a directory can be specified which contains JSON file
 
 To include Apps, be sure to define the location of the Plugins directory in the configuration file, via the top-level attribute *pluginsDir*
 
-**NOTE: In this example, the directory for these JSON files is [/plugins](https://github.com/zowe/zlux-example-server/tree/master/plugins). Yet, in order to separate configuration files from runtime files, the *zlux-example-server* repository copies the contents of this folder into /deploy/instance/ZLUX/plugins. So, the example configuration file uses the latter directory.**
+**NOTE: In this example, the directory for these JSON files is [/plugins](https://github.com/zowe/zlux-app-server/tree/master/plugins). Yet, in order to separate configuration files from runtime files, the *zlux-app-server* repository copies the contents of this folder into /deploy/instance/ZLUX/plugins. So, the example configuration file uses the latter directory.**
 
 ### Plugins directory example
 ```
-// All paths relative to zlux-example-server/js or zlux-example-server/bin
+// All paths relative to zlux-app-server/js or zlux-app-server/bin
 // In real installations, these values will be configured during the install.
 //...
   "pluginsDir":"../deploy/instance/ZLUX/plugins",
@@ -86,11 +86,11 @@ To include Apps, be sure to define the location of the Plugins directory in the 
 [See logger documentation](https://github.com/zowe/zlux/wiki/Logging#server-startup-logging-configuration)
 
 ## ZSS Configuration
-When running ZSS, it will require a JSON configuration file similar or the same as the one used for the ZLUX Proxy server. The attributes that are needed for ZSS, at minimum, are:*rootDir*, *productDir*, *siteDir*, *instanceDir*, *groupsDir*, *usersDir*, *pluginsDir* and **zssPort**. All of these attributes have the same meaning as described above for the Proxy server, but if the Proxy server and ZSS are not run from the same location, then these directories may be different if desired.
+When running ZSS, it will require a JSON configuration file similar or the same as the one used for the ZLUX App server. The attributes that are needed for ZSS, at minimum, are:*rootDir*, *productDir*, *siteDir*, *instanceDir*, *groupsDir*, *usersDir*, *pluginsDir* and **zssPort**. All of these attributes have the same meaning as described above for the App server, but if the App server and ZSS are not run from the same location, then these directories may be different if desired.
 
 The one attribute that is specific to ZSS however is **zssPort**. This is the TCP port which ZSS will listen on to be contacted by the ZLUX server. Define this in the configuration file as a value between 1024-65535.
 
-### Connecting ZLUX Proxy server to ZSS
-When running the ZLUX Proxy server, simply specify a few flags to declare which ZSS instance ZLUX will proxy ZSS requests to:
+### Connecting ZLUX App server to ZSS
+When running the ZLUX App server, simply specify a few flags to declare which ZSS instance ZLUX will proxy ZSS requests to:
 - *-h*: Declares the host where ZSS can be found. Use as "-h \<hostname\>" 
 - *-P*: Declares the port at which ZSS is listening. Use as "-P \<port\>"
