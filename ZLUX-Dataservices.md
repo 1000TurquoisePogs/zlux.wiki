@@ -1,8 +1,8 @@
-Dataservices are a dynamic component of the backend of a ZLUX App. These are optional, as the proxy server may only serve static content for a particular App. However, when included in an App, a dataservice defines a URL space for which the server will execute the extensible code from the App. Primarily, dataservices are intended to be used to create REST APIs and Websocket channels.
+Dataservices are a dynamic component of the backend of a ZLUX App. These are optional, as the App server may only serve static content for a particular App. However, when included in an App, a dataservice defines a URL space for which the server will execute the extensible code from the App. Primarily, dataservices are intended to be used to create REST APIs and Websocket channels.
 
 ## Defining a Dataservice
-Let's find out more about Dataservices by observing a simple App: [sample-app](https://github.com/zowe/sample-app)
-Within this repository, you'll find a file in the top directory, **pluginDefinition.json**. Each ZLUX App requires this file, as it defines how the server will register and use the backend of an App, called a Plugin in the terminology of the proxy server.
+Let's find out more about Dataservices by observing a simple App: [sample-angular-app](https://github.com/zowe/sample-angular-app)
+Within this repository, you'll find a file in the top directory, **pluginDefinition.json**. Each ZLUX App requires this file, as it defines how the server will register and use the backend of an App, called a Plugin in the terminology of the App server.
 
 Within this JSON, there's a top level attribute, **dataServices**.
 ```
@@ -21,7 +21,7 @@ Within this JSON, there's a top level attribute, **dataServices**.
 ### Dataservices defined in pluginDefinition
 The following attributes are valid for each dataservice in the dataServices array:
 * **type**: Valid values are either "router" or "service".
-  - **router**: Router dataservices are those which will run under the proxy server, and utilize ExpressJS Routers for attaching actions to URLs & Methods.
+  - **router**: Router dataservices are those which will run under the App server, and utilize ExpressJS Routers for attaching actions to URLs & Methods.
   - **service**: Service dataservices are those which will run under ZSS, and utilize the API of ZSS dataservices for attaching actions to URLs & Methods. TODO: Wiki page covering the ZSS API
   - **import**: Used to import a dataservice present in another plugin into the namespace of this plugin, for easy retrieval in your web code via the [URI Broker](https://github.com/zowe/zlux/wiki/URI-Broker).
   - **external**: Used to set up an endpoint in your plugin's namespace as a proxy for an endpoint on another server.
@@ -31,7 +31,7 @@ The following attributes are valid for each dataservice in the dataServices arra
 - **dependenciesIncluded**: Must be **true** for anything in pluginDefinition.json. This is only false when adding dataservices to the server dynamically.
 - **httpCaching**: Defaults to false. When false, server sets up default values for HTTP headers "Cache-control: no-store" and "Pragma: no-cache". These can be overridden by dataservice code as desired. If **httpCaching** is set to true, the server does not set default values for these headers.
 #### Router-type specific attributes
-- **routerFactory (Optional)**: The dataservice will be included in the proxy server via a require() statement. If the dataservice's exports are set up such that the Router is provided via a factory of a particular name, then you must state the name of the exported factory here.
+- **routerFactory (Optional)**: The dataservice will be included in the App server via a require() statement. If the dataservice's exports are set up such that the Router is provided via a factory of a particular name, then you must state the name of the exported factory here.
 #### Import-type specific attributes
 - **sourcePlugin**: The ID of the plugin where the service can be found for an **import** type dataservice.
 - **sourceName**: The name of the dataservice to be found in the source plugin when using an **import** type dataservice.
@@ -49,7 +49,7 @@ The following attributes are valid for each dataservice in the dataServices arra
 The API for a dataservice can be broken down into 4 categories: Router-based or ZSS-based, and Websocket or not.
 So, let's take a look at each category.
 
-**Note: Each Router dataservice can safely import express, express-ws & bluebird without needing the modules present, as these modules exist in the proxy server's directory and the NODE_MODULES environment variable can include this directory.**
+**Note: Each Router dataservice can safely import express, express-ws & bluebird without needing the modules present, as these modules exist in the App server's directory and the NODE_MODULES environment variable can include this directory.**
 
 ### Router-based Dataservices
 #### HTTP/REST Router Dataservices
@@ -60,14 +60,14 @@ Because of the nature of Router middleware, the dataservice need only specify UR
 
 The Promise for the Router can either be within a Factory export function, as mentioned in the pluginDefinition spec for **routerFactory** above, or by the module constructor.
 
-Example: [Sample App backend](https://github.com/zowe/sample-app/blob/master/nodeServer/ts/helloWorld.ts)
+Example: [Sample App backend](https://github.com/zowe/sample-angular-app/blob/master/nodeServer/ts/helloWorld.ts)
 
 #### Websocket Router Dataservices
 ExpressJS routers are fairly flexible, so the contract to create the Router for Websockets is not significantly different.
 Here, we are using [express-ws](https://www.npmjs.com/package/express-ws), which adds websockets via [ws](https://www.npmjs.com/package/ws) to ExpressJS. The two changes you will see between a websocket-based Router and a normal Router is that the method is 'ws', as in `router.ws(<url>,<callback>)`, and that the callback provides the websocket for which you must set up event listeners on.
 Please check the ws and express-ws pages linked above for more detail on how they work, as the API for websocket router dataservices is primarily provided in these packages.
 
-Example: [Terminal proxy](https://github.com/zowe/ZLUX-proxy-server/blob/master/plugins/terminal-proxy/lib/terminalProxy.js#L710)
+Example: [Terminal proxy](https://github.com/zowe/zlux-server-framework/blob/master/plugins/terminal-proxy/lib/terminalProxy.js#L710)
 
 #### Router Dataservice Context
 Every Router-based dataservice is provided with a Context object on creation that provides definitions of its surroundings and functions that are helpful. This Context object will evolve to include more content over time, but at this point the following items are present in the Context:
