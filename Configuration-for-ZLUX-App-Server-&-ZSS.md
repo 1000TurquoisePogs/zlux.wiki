@@ -88,7 +88,20 @@ To include Apps, be sure to define the location of the Plugins directory in the 
 ## ZSS Configuration
 When running ZSS, it will require a JSON configuration file similar or the same as the one used for the ZLUX App server. The attributes that are needed for ZSS, at minimum, are:*rootDir*, *productDir*, *siteDir*, *instanceDir*, *groupsDir*, *usersDir*, *pluginsDir* and **zssPort**. All of these attributes have the same meaning as described above for the App server, but if the App server and ZSS are not run from the same location, then these directories may be different if desired.
 
-The one attribute that is specific to ZSS however is **zssPort**. This is the TCP port which ZSS will listen on to be contacted by the ZLUX server. Define this in the configuration file as a value between 1024-65535.
+The attributes that control ZSS exclusively are within the **agent** object. **agent.http.port** for example is the TCP port which ZSS will listen on to be contacted by the ZLUX server. Define this in the configuration file as a value between 1024-65535. Similarly, if given **agent.http.ipAddresses** will be used to determine which IP addresses the server should bind to. At this time, only the first value of that array is used.
+
+Example of the agent body:
+```json
+  "agent": {
+    //host is for zlux to know, not zss
+    "host": "localhost",
+    "http": {
+      "ipAddresses": ["0.0.0.0"],
+      //a replacement for zssPort
+      "port": 8542
+    }
+  }
+```
 
 ### Connecting ZLUX App server to ZSS
 When running the ZLUX App server, simply specify a few flags to declare which ZSS instance ZLUX will proxy ZSS requests to:
