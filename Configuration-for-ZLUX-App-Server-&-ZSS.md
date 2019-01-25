@@ -93,11 +93,9 @@ The attributes that control ZSS exclusively are within the **agent** object. **a
 Example of the agent body:
 ```json
   "agent": {
-    //host is for zlux to know, not zss
     "host": "localhost",
     "http": {
       "ipAddresses": ["0.0.0.0"],
-      //a replacement for zssPort
       "port": 8542
     }
   }
