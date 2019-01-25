@@ -86,7 +86,7 @@ To include Apps, be sure to define the location of the Plugins directory in the 
 [See logger documentation](https://github.com/zowe/zlux/wiki/Logging#server-startup-logging-configuration)
 
 ## ZSS Configuration
-When running ZSS, it will require a JSON configuration file similar or the same as the one used for the ZLUX App server. The attributes that are needed for ZSS, at minimum, are:*rootDir*, *productDir*, *siteDir*, *instanceDir*, *groupsDir*, *usersDir*, *pluginsDir* and **zssPort**. All of these attributes have the same meaning as described above for the App server, but if the App server and ZSS are not run from the same location, then these directories may be different if desired.
+When running ZSS, it will require a JSON configuration file similar or the same as the one used for the ZLUX App server. The attributes that are needed for ZSS, at minimum, are:*rootDir*, *productDir*, *siteDir*, *instanceDir*, *groupsDir*, *usersDir*, *pluginsDir* and **agent**. All of these attributes have the same meaning as described above for the App server, but if the App server and ZSS are not run from the same location, then these directories may be different if desired.
 
 The attributes that control ZSS exclusively are within the **agent** object. **agent.http.port** for example is the TCP port which ZSS will listen on to be contacted by the ZLUX server. Define this in the configuration file as a value between 1024-65535. Similarly, if given **agent.http.ipAddresses** will be used to determine which IP addresses the server should bind to. At this time, only the first value of that array is used.
 
