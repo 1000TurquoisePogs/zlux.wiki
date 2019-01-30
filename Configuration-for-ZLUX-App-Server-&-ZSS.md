@@ -99,7 +99,7 @@ Example of the agent body:
   "agent": {
     "host": "localhost",
     "http": {
-      "ipAddresses": ["0.0.0.0"],
+      "ipAddresses": ["127.0.0.1"],
       "port": 8542
     }
   }
