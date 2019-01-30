@@ -13,10 +13,12 @@ The ZLUX server can be accessed over HTTP and/or HTTPS, provided it has been con
 
 ### HTTP
 To configure the server for HTTP, define an attribute *http* within the top-level *node* attribute. Then, define the following within *http*:
+- *ipAddresses*: An array of strings of ipv4, ipv6, or hostnames that the server will bind to. If not specified, the default is 0.0.0.0
 - *port*: An integer parameter for the TCP port that the server will listen on. Can be 80 or a value between 1024-65535.
 
 ### HTTPS
 For HTTPS, a few parameters are required. First, define an attribute *https* within the top-level *node* attribute. Then, define the following within *https*:
+- *ipAddresses*: An array of strings of ipv4, ipv6, or hostnames that the server will bind to. If not specified, the default is 0.0.0.0
 - *port*: An integer parameter for the TCP port that the server will listen on. Can be 443 or a value between 1024-65535.
 - *certificates*: An array of strings which are paths to PEM format HTTPS certificate files.
 - *keys*: An array of strings which are paths to PEM format HTTPS key files.
@@ -32,12 +34,14 @@ In our example configuration, you can see we've specified both HTTP and HTTPS:
 ```
   "node": {
     "https": {
+      "ipAddresses": ["0.0.0.0"],
       "port": 8544,
       //pfx (string), keys, certificates, certificateAuthorities, and certificateRevocationLists are all valid here.
       "keys": ["../deploy/product/ZLUX/serverConfig/server.key"],
       "certificates": ["../deploy/product/ZLUX/serverConfig/server.cert"]
     },
     "http": {
+      "ipAddresses": ["0.0.0.0"],
       "port": 8543
     }
   }
@@ -88,7 +92,7 @@ To include Apps, be sure to define the location of the Plugins directory in the 
 ## ZSS Configuration
 When running ZSS, it will require a JSON configuration file similar or the same as the one used for the ZLUX App server. The attributes that are needed for ZSS, at minimum, are:*rootDir*, *productDir*, *siteDir*, *instanceDir*, *groupsDir*, *usersDir*, *pluginsDir* and **agent**. All of these attributes have the same meaning as described above for the App server, but if the App server and ZSS are not run from the same location, then these directories may be different if desired.
 
-The attributes that control ZSS exclusively are within the **agent** object. **agent.http.port** for example is the TCP port which ZSS will listen on to be contacted by the ZLUX server. Define this in the configuration file as a value between 1024-65535. Similarly, if given **agent.http.ipAddresses** will be used to determine which IP addresses the server should bind to. At this time, only the first value of that array is used.
+The attributes that control ZSS exclusively are within the **agent** object. **agent.http.port** for example is the TCP port which ZSS will listen on to be contacted by the ZLUX server. Define this in the configuration file as a value between 1024-65535. Similarly, if given **agent.http.ipAddresses** will be used to determine which IP addresses the server should bind to. At this time, only the first value of that array is used, and it may either be a hostname or an ipv4 address.
 
 Example of the agent body:
 ```json
