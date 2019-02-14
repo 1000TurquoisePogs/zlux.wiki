@@ -25,19 +25,19 @@ Data is stored within the Configuration Dataservice according to the Scope chose
 
 The intent of Scope within the Dataservice is to facilitate company-wide administration and privilege management of zLUX data.
 
-When a user requests an resource, the resource that is retrieved is either override or an aggregation of the broader Scopes that encompass the Scope they are viewing the data from.
+When a user requests an resource, the resource that is retrieved is either override or an aggregation of the broader scopes that encompass the scope they are viewing the data from.
 
-When a user stores an resource, the resource is stored within a Scope but only if the user has access privilege to update within that Scope.
+When a user stores an resource, the resource is stored within a scope but only if the user has access privilege to update within that scope.
 
 Scope is one of:
 
 * Product: Configuration defaults that come with the Product. Cannot be modified.
 * Site: Data that can be used between multiple instances of the zLUX server.
-* Instance: Data within an individual zLUX server
-* Group: Data shared between multiple users in a group (**Pending**)
-* User: Data for an individual user (**Pending**)
+* Instance: Data within an individual zLUX server.
+* Group: Data shared between multiple users in a group (**Pending**).
+* User: Data for an individual user (**Pending**).
 
-**Note: While Authorization tuning can allow for settings such as GET from Instance to work without login, User and Group scope queries will be rejected if not logged in due to needing to pull resources from a specific user. Because of this, User & Group Scopes will not be functional until the Security Framework is merged into mainline**
+**Note: While Authorization tuning can allow for settings such as GET from Instance to work without login, User and Group scope queries will be rejected if not logged in due to needing to pull resources from a specific user. Because of this, User and Group scopes will not be functional until the Security Framework is merged into mainline**.
 
 Where **Product** is the broadest and **User** is the narrowest.
 
@@ -67,14 +67,14 @@ You can think of a resource as a collection of elements, or a directory. If you 
 
  
 ## REST Query Parameters
-* Name (string): Used to get or put a single element rather than a collection
-* Recursive (boolean): When performing a DELETE, specifies whether to delete subresources too
+* Name (string): Used to get or put a single element rather than a collection.
+* Recursive (boolean): When performing a DELETE, specifies whether to delete subresources too.
 * Listing (boolean): When performing a GET against a resource with content subresources, `listing=true` will provide the names of the subresources rather than both the names and contents.
 
  
 ## REST HTTP Methods
 Below is an explanation of each type of REST call currently implemented.
-Each API call includes an example request & response against a hypothetical App: the "code editor".
+Each API call includes an example request and response against a hypothetical App: the "code editor".
 
 ### GET
 **GET `/ZLUX/plugins/com.rs.configjs/services/data/<plugin>/<scope>/<resource>?name=<element>`**
