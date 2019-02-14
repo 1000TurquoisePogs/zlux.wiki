@@ -47,13 +47,13 @@ In our example configuration, you can see we've specified both HTTP and HTTPS:
   }
 ```
 ## Deploy configuration
-When running, the ZLUX App server will access the server's settings and read/modify the contents of its resource storage.
+When running, the zLUX App server will access the server's settings and read/modify the contents of its resource storage.
 All of this data is stored within the Deploy folder hierarchy, which is spread out into a few scopes:
 - Product: The contents of this folder are not meant to be modified, but used as defaults for a product.
-- Site: The contents of this folder are intended to be shared across multiple ZLUX App server instances, perhaps on a network drive
-- Instance: This folder represents the broadest scope of data within the given ZLUX App server instance
-- Group: Multiple users can be associated into one group, so that settings are shared among them
-- User: When authenticated, users have their own settings & storage for the Apps that they use
+- Site: The contents of this folder are intended to be shared across multiple zLUX App server instances, perhaps on a network drive.
+- Instance: This folder represents the broadest scope of data within the given zLUX App server instance.
+- Group: Multiple users can be associated into one group, so that settings are shared among them.
+- User: When authenticated, users have their own settings and storage for the Apps that they use.
 
 These directories dictate where the [Configuration Dataservice](https://github.com/zowe/zlux/wiki/Configuration-Dataservice) will store content.
 
