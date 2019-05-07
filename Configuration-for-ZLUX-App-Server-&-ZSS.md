@@ -105,7 +105,14 @@ Example of the agent body:
   }
 ```
 
+### HTTP
+To configure the agent for HTTP, define an attribute *http* within the top-level *agent* attribute. Then, define the following within *http*:
+- *ipAddresses*: An array of strings of ipv4, ipv6, or hostnames that the server will bind to. If not specified, the default is 127.0.0.1
+- *port*: An integer parameter for the TCP port that the server will listen on. Can be 80 or a value between 1024-65535.
+- *attls*: Tells the App server whether or not the agent is using attls, which requires a separate configuration detailed here: https://zowe.github.io/docs-site/latest/user-guide/mvd-configuration.html#defining-the-at-tls-rule
+
 ### Connecting ZLUX App server to ZSS
+
 When running the ZLUX App server, simply specify a few flags to declare which ZSS instance ZLUX will proxy ZSS requests to:
 - *-h*: Declares the host where ZSS can be found. Use as "-h \<hostname\>" 
 - *-P*: Declares the port at which ZSS is listening. Use as "-P \<port\>"
