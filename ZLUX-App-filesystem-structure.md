@@ -5,7 +5,7 @@ When accessed from a filesystem, there are important considerations for both the
 At the root of an App's directory, the following content is found
 
 ## pluginDefinition.json
-This file describes a Plugin to the ZLUX App server. A Plugin is the unit of extensibility for the App server, where an App is a Plugin of type Application, the most common and visible to the end-user.
+This file describes a Plugin to the ZLUX App server. A Plugin is the unit of extensibility for the App server, where an App is a `Plugin` of type `Application`, the most common and visible to the end-user.
 A definition file will tell the server whether the App has server-side [Dataservices](https://github.com/zowe/ZLUX/wiki/ZLUX-Dataservices), client-side web content, or both.
 The attributes of this file and how it is found by the server are described in the [Plugin Definition article](https://github.com/zowe/ZLUX/wiki/ZLUX-Plugin-Definition-&-Structure).
 
