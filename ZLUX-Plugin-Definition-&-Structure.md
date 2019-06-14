@@ -70,7 +70,7 @@ The attributes can be broken down into categories:
   * **nodeAuthentication**: Authentication & Authorization handlers for the App server
 
 ## Application Attributes
-When a Plugin is of *pluginType* application, the following other attributes are valid:
+When a Plugin is of `"pluginType": "application"`, the following other attributes are valid:
 * **webContent**: An object which defines a few attributes about the content shown in a web UI
 * **dataServices**: An array of objects describing REST or websocket dataservices
 * **configurationData**: An object which describes the resource structure that this App uses for storing user, group and server data. 
