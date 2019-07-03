@@ -10,10 +10,11 @@ Within this directory are a collection of small JSON files. Each JSON file has o
 * **identifier**: This is the unique string (Commonly styled as a Java resource) of a Plugin, which must match what is in the pluginDefinition.json
 
 The server will load valid plugins that are found by the information provided in these locating JSONs.
+You can have one of these location files generated automatically by the server, by running `zlux-app-server/bin/install-app.sh` and providing a path to a plugin's folder.
 
 # Plugin Definition File
 pluginDefinition.json is the file which describes a plugin. It has varied attributes dependent upon its *pluginType*.
-Consider the pluginDefinition.json from [sample-app](https://github.com/zowe/sample-angular-app):
+Consider the pluginDefinition.json from [sample-angular-app](https://github.com/zowe/sample-angular-app):
 ```
 {
   "identifier": "org.zowe.zlux.sample.angular",
@@ -59,6 +60,7 @@ Consider the pluginDefinition.json from [sample-app](https://github.com/zowe/sam
   }
 }
 ```
+
 The attributes can be broken down into categories:
 ## General Attributes
 * **identifier**: Every Plugin must have a unique string ID which associates it with a URL space on the server.
@@ -80,12 +82,12 @@ When a Plugin is of `"pluginType": "application"`, the following other attribute
 An App which has the webContent attribute defined will provide content to be shown in a ZLUX web UI.
 The following attributes determine some of this behavior:
 * **framework**: States what type of web framework is used, which determines what other attributes are valid in webContent. 
-  * **angular2**: Defines this App as having an Angular (2+) web framework component.
+  * **angular2** or **angular**: Defines this App as having an Angular (2+) web framework component.
   * **react**: Defines this App as having a React web framework component.
   * **iframe**: Defines this App as being external to the native ZLUX web App environment, but instead embedded in an iframe wrapper.
 * **launchDefinition**: An object which details some attributes for presenting the App in a web UI
-  * **pluginShortNameDefault**: A string giving a name to the App when i18n is not present. When it is, i18n will be applied by using the **pluginShortNameKey**
-  * **descriptionDefault**: A longer string for giving a description of the App within a UI. This is seen when i18n is not present. When it is, i18n will be applied by using the **descriptionKey**.
+  * **pluginShortNameDefault**: A string giving a name to the App when i18n is not present. When it is, i18n will be applied by using the **pluginShortNameKey**. This string is seen in the Desktop as the App's name.
+  * **descriptionDefault**: A longer string for giving a description of the App within a UI. This is seen when i18n is not present. When it is, i18n will be applied by using the **descriptionKey**. This string is seen in the Desktop as the App's tooltip.
   * **imageSrc**: Is the relative path (from /web) to a small image file representing the App's icon.
 * defaultWindowStyle: An object which details the placement of a default window for this App in a web UI
   * **width**: States the default width of this App's window, in pixels
