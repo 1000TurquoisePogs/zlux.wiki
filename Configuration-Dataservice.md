@@ -58,7 +58,7 @@ Later, perhaps the user wants to save changes, and they try to save in the **Ins
 When reaching the Configuration Service through a REST API, HTTP methods are used to perform the operation desired.
 The HTTP URL scheme for the configuration dataservice is: 
 
-**`<Server>/ZLUX/plugins/org.zowe.configjs/services/data/<plugin ID>/<Scope>/<resource>/<optional subresources>?<query>`**
+**`<Server>/ZLUX/plugins/org.zowe.configjs/services/data/_current/<plugin ID>/<Scope>/<resource>/<optional subresources>?<query>`**
 
 Where the resources are one or more levels deep, using as many layers of subresources as needed.
 
@@ -77,9 +77,9 @@ Below is an explanation of each type of REST call currently implemented.
 Each API call includes an example request and response against a hypothetical App: the "code editor".
 
 ### GET
-**GET `/ZLUX/plugins/org.zowe.configjs/services/data/<plugin>/<scope>/<resource>?name=<element>`**
+**GET `/ZLUX/plugins/org.zowe.configjs/services/data/_current/<plugin>/<scope>/<resource>?name=<element>`**
   * This returns JSON with the attribute "content" being a JSON resource that is the entire configuration requested.
-  * Example: ```/ZLUX/plugins/org.zowe.configjs/services/data/org.openmainframe.zowe.codeeditor/user/sessions/default?name=tabs```
+  * Example: ```/ZLUX/plugins/org.zowe.configjs/services/data/_current/org.openmainframe.zowe.codeeditor/user/sessions/default?name=tabs```
   * The parts of this URL can be broken down as follows:
     * Plugin: org.openmainframe.zowe.codeeditor
     * Scope: user
@@ -108,17 +108,17 @@ Each API call includes an example request and response against a hypothetical Ap
 }
 ```
 
-**GET `/ZLUX/plugins/org.zowe.configjs/services/data/<plugin>/<scope>/<resource>`**
+**GET `/ZLUX/plugins/org.zowe.configjs/services/data/_current/<plugin>/<scope>/<resource>`**
   * This returns JSON with the attribute "content" being a JSON object that has each attribute being another JSON object which is a single configuration element.
 
-**GET `/ZLUX/plugins/org.zowe.configjs/services/data/<plugin>/<scope>/<resource>`** when subresources exist
+**GET `/ZLUX/plugins/org.zowe.configjs/services/data/_current/<plugin>/<scope>/<resource>`** when subresources exist
   * This returns a listing of subresources that can in turn be queried.
 
 ### PUT
 
-**PUT `/ZLUX/plugins/org.zowe.configjs/services/data/<plugin>/<scope>/<resource>?name=<element>`**
+**PUT `/ZLUX/plugins/org.zowe.configjs/services/data/_current/<plugin>/<scope>/<resource>?name=<element>`**
   * Stores a single element (Must be a JSON object {...}) within the requested scope, ignoring aggregation policies, as long as the privilege of the user allows for this.
-  * Example: ```/ZLUX/plugins/org.zowe.configjs/services/data/org.openmainframe.zowe.codeeditor/user/sessions/default?name=tabs```
+  * Example: ```/ZLUX/plugins/org.zowe.configjs/services/data/_current/org.openmainframe.zowe.codeeditor/user/sessions/default?name=tabs```
   * Body:
 ```
         {
@@ -150,13 +150,13 @@ Each API call includes an example request and response against a hypothetical Ap
 
 ### DELETE
 
-**DELETE `/ZLUX/plugins/org.zowe.configjs/services/data/<plugin>/<scope>/<resource>?recursive=true`**
+**DELETE `/ZLUX/plugins/org.zowe.configjs/services/data/_current/<plugin>/<scope>/<resource>?recursive=true`**
   * Deletes all files in all leaf resources below the resource specified
 
-**DELETE `/ZLUX/plugins/org.zowe.configjs/services/data/<plugin>/<scope>/<resource>?name=<element>`**
+**DELETE `/ZLUX/plugins/org.zowe.configjs/services/data/_current/<plugin>/<scope>/<resource>?name=<element>`**
   * Deletes a single file in a leaf resource
 
-**DELETE `/ZLUX/plugins/org.zowe.configjs/services/data/<plugin>/<scope>/<resource>`**
+**DELETE `/ZLUX/plugins/org.zowe.configjs/services/data/_current/<plugin>/<scope>/<resource>`**
   * Deletes all files in a leaf resource
   * Does not delete the folder on disk
 
@@ -169,15 +169,15 @@ In the simplest case, this could just mean that the user is able to do a PUT, PO
 
 The more interesting case is accessing another user's contents. In this case, the shape of the URL is different. Compare these two commands:
 
-**GET `/ZLUX/plugins/org.zowe.configjs/services/data/<plugin>/user/<resource>`**
+**GET `/ZLUX/plugins/org.zowe.configjs/services/data/_current/<plugin>/user/<resource>`**
   *  Gets the content for the current user
 
-**GET `/ZLUX/plugins/org.zowe.configjs/services/data/<plugin>/users/<username>/<resource>`**
+**GET `/ZLUX/plugins/org.zowe.configjs/services/data/_current/<plugin>/users/<username>/<resource>`**
   *  Gets the content for a specific user if authorized
 
 This is the same structure that is or will be used for the Group scope. When requesting content from the Group scope, the user will be checked to see if they are authorized to make the request for the specific group. For example:
 
-**GET `/ZLUX/plugins/org.zowe.configjs/services/data/<plugin>/group/<groupname>/<resource>`**
+**GET `/ZLUX/plugins/org.zowe.configjs/services/data/_current/<plugin>/group/<groupname>/<resource>`**
   * Gets the content for the given group, if the user is authorized for it.
 
 # App API
@@ -215,7 +215,7 @@ Example:
         "locationType": "relative", //this is the only option for now, but later absolute paths may be accepted
         "aggregationPolicy": "override" //override and none for now, but more in the future
       },
-      "sessions": { //the name at this level represents the name used within a URL, such as /plugins/org.zowe.configjs/services/data/org.openmainframe.zowe.codeeditor/user/sessions
+      "sessions": { //the name at this level represents the name used within a URL, such as /plugins/org.zowe.configjs/services/data/_current/org.openmainframe.zowe.codeeditor/user/sessions
         "aggregationPolicy": "none",
         "subResources": {
           "sessionName": {
