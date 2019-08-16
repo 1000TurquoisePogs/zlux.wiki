@@ -101,7 +101,7 @@ Presents hooks that can be subscribed to for event listening. Events include:
   * Fires when the viewport's size has changed.
 
 ## Window Events
-```@Inject(Angular2InjectionTokens.WINDOW_ACTIONS) private windowActions: Angular2PluginWindowActions```
+```@Inject(Angular2InjectionTokens.WINDOW_EVENTS) private windowEvents: Angular2PluginWindowEvents```
 
 Presents hooks that can be subscribed to for event listening. Events include:
 * maximized: Subject<void>
