@@ -31,6 +31,7 @@ When a user stores an resource, the resource is stored within a scope but only i
 
 Scope is one of:
 
+* Plugin: Configuration defaults that come with the plugin. Cannot be modified.
 * Product: Configuration defaults that come with the Product. Cannot be modified.
 * Site: Data that can be used between multiple instances of the zLUX server.
 * Instance: Data within an individual zLUX server.
@@ -39,7 +40,7 @@ Scope is one of:
 
 **Note: While Authorization tuning can allow for settings such as GET from Instance to work without login, User and Group scope queries will be rejected if not logged in due to needing to pull resources from a specific user. Because of this, User and Group scopes will not be functional until the Security Framework is merged into mainline**.
 
-Where **Product** is the broadest and **User** is the narrowest.
+Where **Plugin** is the broadest and **User** is the narrowest.
 
 When using scope user, the service will manage configuration for your particular username, using the authentication of the session. This way, the **User** scope is always mapped to your current username.
 
