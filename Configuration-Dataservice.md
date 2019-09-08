@@ -1,4 +1,4 @@
-The Configuration Dataservice is an essential component of the zLUX framework which acts as a JSON resource storage service, and is accessible externally by REST API and internally to the server by Dataservices.
+The Configuration Dataservice is an essential component of the zLUX framework which acts as a JSON or binary resource storage service, and is accessible externally by REST API and internally to the server by Dataservices.
 
 It allows for saving preferences of apps, management of defaults and privileges within a zLUX ecosystem, and bootstrapping configuration of the server's dataservices.
 
@@ -25,7 +25,7 @@ Data is stored within the Configuration Dataservice according to the Scope chose
 
 The intent of Scope within the Dataservice is to facilitate company-wide administration and privilege management of zLUX data.
 
-When a user requests an resource, the resource that is retrieved is either override or an aggregation of the broader scopes that encompass the scope they are viewing the data from.
+When a user requests an resource, the resource is retrieved in one of two ways. If the resource is **binary**, the resource is returned as a result of the contents that are stored without processing. Otherwise, the resource is treated as JSON and is retrieved is either override or an aggregation of the broader scopes that encompass the scope they are viewing the data from.
 
 When a user stores an resource, the resource is stored within a scope but only if the user has access privilege to update within that scope.
 
@@ -88,7 +88,7 @@ Each API call includes an example request and response against a hypothetical Ap
     * Subresource: default
     * Element = tabs
 
-  * Response body is a JSON config:
+  * Response body is a JSON config, if the resource is not **binary**:
 ```{
 	"_objectType" : "org.zowe.config.resource",
 	"_metadataVersion" : "1.1",
@@ -109,8 +109,11 @@ Each API call includes an example request and response against a hypothetical Ap
 }
 ```
 
+  * If the resource is binary, a binary body is returned and the `Content-Type` header states which type was sent.
+
 **GET `/ZLUX/plugins/org.zowe.configjs/services/data/_current/<plugin>/<scope>/<resource>`**
   * This returns JSON with the attribute "content" being a JSON object that has each attribute being another JSON object which is a single configuration element.
+  * **NOTE**: This mode does not work for binaries, as only 1 binary can be returned per call.
 
 **GET `/ZLUX/plugins/org.zowe.configjs/services/data/_current/<plugin>/<scope>/<resource>`** when subresources exist
   * This returns a listing of subresources that can in turn be queried.
@@ -202,6 +205,8 @@ Within each _internal folder, the following folders may exist:
 
 The JSON contents within these directories will be provided as Objects to dataservices via the dataservice context Object.
 
+**NOTE** Internal mode is just for storing JSON, so the binary resource type does not apply here.
+
 # Plugin Definition
 
 Since the Configuration Dataservices stores data on a per-Plugin basis, each zLUX Plugin must define their resource structure in order to make use of the Configuration Dataservice. This definition is included within the Plugin's pluginDefinition.json file.
@@ -212,6 +217,9 @@ Example:
 ```
   "configurationData": { //is a direct attribute of the pluginDefinition JSON
     "resources": { //always required
+      "theme": {
+        "binary": true //When a resource is binary, it has no aggregation policy, and HTTP bodies are raw with Content-Type header being present, rather than a formatted JSON being utilized
+      },
       "preferences": {
         "locationType": "relative", //this is the only option for now, but later absolute paths may be accepted
         "aggregationPolicy": "override" //override and none for now, but more in the future
