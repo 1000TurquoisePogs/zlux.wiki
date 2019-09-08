@@ -106,6 +106,8 @@ The initial Plugin Definition Schema is version 1.0.0, since then, the following
 * 1.0.1
     * Added `webContent.hasComponents` which instructs the App code as to if it needs to load Zowe App Component logic from a `components.js` file, rather than the `main.js` webpack file, for non-iframe Apps.
     * Added `os` as an object and `os.platform`, and `os.type` as arrays of strings to be able to know if a Plugin should be loaded dependent upon the host OS.
+* 1.1.0
+    * Added "binary" as a property of configuration dataservice resources.
 
 ## Application Dataservices
 See [Dataservices](https://github.com/zowe/zlux/wiki/ZLUX-Dataservices)
