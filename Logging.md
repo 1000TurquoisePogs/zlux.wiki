@@ -61,17 +61,23 @@ The following constants and functions are available to each component logger
 
 | Attribute | Type | Description | Arguments
 |-----------|------|-------------|----------
-| SEVERE | const | Is a const for logLevel 
-| WARNING | const | Is a const for logLevel 
+| CRITICAL | const | Is a const for logLevel
+| SEVERE | const | Is an alias for CRITICAL
+| WARN | const | Is a const for logLevel
+| WARNING | const | Is an alias for WARN
 | INFO | const | Is a const for logLevel 
-| FINE | const | Is a const for logLevel 
+| DEBUG | const | Is a const for logLevel
+| FINE | const | Is an alias for DEBUG
 | FINER | const | Is a const for logLevel 
-| FINEST | const | Is a const for logLevel 
+| TRACE | const | Is a const for logLevel
+| FINEST | const | Is an alias for TRACE 
 | log | function | Used to write a log, specifying the log level | logLevel, messageString
+| critical | function | Used to write a CRITICAL log. | messageString
 | severe | function | Used to write a SEVERE log. | messageString
-| warn | function | Used to write a WARNING log. | messageString
+| warn | function | Used to write a WARN log. | messageString
 | info | function | Used to write an INFO log. | messageString
-| debug | function | Used to write a FINE log. | messageString
+| debug | function | Used to write a DEBUG log. | messageString
+| trace | function | Used to write a TRACE log. | messageString
 | makeSublogger | function | Creates a new component logger with an ID appended by the string given | componentNameSuffix
 
 # Log Levels
@@ -79,12 +85,12 @@ An enum, `LogLevel`, exists for specifying the verbosity level of a logger. The 
 
 | Level | Number
 |-------|-------
-| SEVERE | 0
+| CRITICAL | 0
 | WARNING| 1
 | INFO | 2
-| FINE | 3
+| DEBUG | 3
 | FINER | 4
-| FINEST | 5
+| TRACE | 5
 
 **NOTE:** The default log level for any logger is **INFO**.
 
