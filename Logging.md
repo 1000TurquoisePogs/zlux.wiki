@@ -9,6 +9,10 @@
     1. [Component Logger](#component-logger)
         1. [App Server](#app-server-1)
         1. [Web](#web-1)
+1. [Using Logger Objects](#using-logger-objects)
+    1. [Logger Message Substitution (using IDs)](#logger-message-substitution-using-ids)
+    1. [Logger Messages Storage](#logger-messages-storage)
+
 1. [Logger API](#logger-api)
 1. [Component Logger API](#component-logger-api)
 1. [Log Levels](#log-levels)
@@ -47,6 +51,42 @@ Component loggers are created from the core logger object, but when working with
 ### Web
 [Angular App Instance Injectible](https://github.com/zowe/zlux/wiki/Virtual-Desktop-&-Window-Management#logger)
 
+
+# Using Logger Objects
+
+## Logger message substitution (using IDs)
+To allow for easier technical support, it is good practice to create IDs for common logger messages/errors. For example, instead of logging with a code format similar to this:
+
+`this.log.info("Application created.")`
+
+which compiles to:
+
+`DATE TIME:TIME:TIME.TIME <ZWED:> username INFO (org.zowe.app.name,:) Application created.`
+
+We can instead use this:
+
+`this.log.info("Z0001")`
+
+which could compile to:
+
+`DATE TIME:TIME:TIME.TIME <ZWED:> username INFO (org.zowe.app.name,:) Z0001 - Application created.`
+
+OR depending on the desktop language (for example: Russian):
+
+`DATE TIME:TIME:TIME.TIME <ZWED:> username INFO (org.zowe.app.name,:) Z0001 - Приложение создано.`
+
+This has two main benefits: one being easier technical support by allowing for quicker questions and assistance when known error IDs are being discussed, and an easy interface for internationalization. 
+
+## Logger Messages Storage
+
+The standard format for a message file is an id:value JSON file in the format:
+
+`{ "id1": "value1", "id2": "value2" [...] }`
+
+The standard location for message files to be read by an application logger is `\src\assets\i18n\log\messages_{language}.json`
+
+The standard location for message files to be read by a server logger is
+`lib\assets\i18n\log\messages_{language}.json`
 
 # Logger API
 The following constants and functions are available on the central logging object
