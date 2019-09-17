@@ -83,10 +83,10 @@ The standard format for a message file is an id:value JSON file in the format:
 
 `{ "id1": "value1", "id2": "value2" [...] }`
 
-The standard location for message files to be read by an application logger is `\src\assets\i18n\log\messages_{language}.json`
+The standard location for message files to be read by a web logger is `\src\assets\i18n\log\messages_{language}.json`
 
-The standard location for message files to be read by a server logger is
-`lib\assets\i18n\log\messages_{language}.json`
+The standard location for message files to be read by an app server logger is
+`\lib\assets\i18n\log\messages_{language}.json`
 
 # Logger API
 The following constants and functions are available on the central logging object
