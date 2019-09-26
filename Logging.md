@@ -41,6 +41,8 @@ NodeJS uses `global` as its global object, so the logger is attached to:
 ### Web
 Browsers use `window` as the global object, so the logger is attached to:
 `window.COM_RS_COMMON_LOGGER`
+as well as
+`window.ZoweZLUX.logger`
 
 ## Component Logger
 Component loggers are created from the core logger object, but when working with an App, you should allow the App framework to create these loggers for you. An App's component logger is presented to dataservices or web content as follows
