@@ -17,8 +17,8 @@ i.e.
 2. Run `npm install` to install dependencies. Check for successful return code.
 3. Run `npm run build` to build, which generates content within the `/lib` folder. Check for success.
 
-# Packaging
-[See the wiki](https://github.com/zowe/zlux/wiki/ZLUX-App-filesystem-structure)
-
 # Installing
-[See the wiki](https://github.com/zowe/zlux/wiki/Adding-Plugins)
+Follow the steps described [here](https://github.com/zowe/zlux/wiki/Adding-Plugins) to add your built plugin to the Zowe desktop.
+
+# Packaging
+For more information how to properly package your own Zowe app, see the wiki [here](https://github.com/zowe/zlux/wiki/ZLUX-App-filesystem-structure).
