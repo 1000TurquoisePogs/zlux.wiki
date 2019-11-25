@@ -1,6 +1,6 @@
 Plugins can have any build process desired as long as it doesn't conflict with the [packaging structure](https://github.com/zowe/zlux/wiki/ZLUX-App-filesystem-structure). That is to say, your source code can be anywhere as long as the /web folder contains static web content, and the /lib folder contains server files, etc.
 
-However, many plugins do follow a similar build process, which is described here. **NOTE: For the following steps to work, you must have the package manager installed, npm. To use Zowe properly, you must have the rest of the prerequisites https://github.com/zowe/zlux-app-server#0-install-prerequisites**
+However, many plugins do follow a similar build process, which is described here. **NOTE: For the following steps to work, you must have the package manager installed, NPM. To use Zowe properly, you must have the rest of the prerequisites https://github.com/zowe/zlux-app-server#0-install-prerequisites**
 
 # Building web content (webClient)
 1. Set the environment variable MVD_DESKTOP_DIR to point to the absolute path of `/zlux-app-manager/virtual-desktop`
