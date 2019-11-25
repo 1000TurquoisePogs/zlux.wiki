@@ -21,4 +21,4 @@ i.e.
 Follow the steps described [here](https://github.com/zowe/zlux/wiki/Adding-Plugins) to add your built plugin to the Zowe desktop.
 
 # Packaging
-For more information how to properly package your own Zowe app, see the wiki [here](https://github.com/zowe/zlux/wiki/ZLUX-App-filesystem-structure).
+(Developers) For more information on how to package your Zowe app, see the wiki [here](https://github.com/zowe/zlux/wiki/ZLUX-App-filesystem-structure).
