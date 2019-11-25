@@ -33,6 +33,8 @@ The server REST APIs allow plugin management without restarting the server - you
 
 [This swagger file documents the REST API for plugin management](https://github.com/zowe/zlux-app-server/blob/master/doc/swagger/server-plugins-api.yaml)
 
+![](https://i.imgur.com/a5PGHYX.png)
+
 The API only works when RBAC is configured, and an RBAC-compatible security plugin is being used. 
 
 An example of this is [zss-auth](https://github.com/zowe/zss-auth), and use of RBAC with it is described [in the Zowe documentation](https://docs.zowe.org/stable/user-guide/mvd-configuration.html#enabling-rbac). Wiki also [here](https://github.com/zowe/zlux/wiki/Auth-Plugin-Configuration).
