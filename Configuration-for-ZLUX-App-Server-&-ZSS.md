@@ -1,7 +1,7 @@
 # Configuration File
 The ZLUX App Server and ZSS rely on many required or optional parameters to run, which includes setting up networking, deployment directories, plugin locations, and more. 
 
-For convenience, the App server and ZSS read from a JSON file with a common structure. ZSS reads this directly as a startup argument, while the ZLUX App Server as defined in the [zlux-server-framework](https://github.com/zowe/zlux-server-framework) repository accepts several parameters which are intended to be read from a JSON file through an implementer of the server, such the default provided in the [zlux-app-server](https://github.com/zowe/zlux-app-server) repository, namely the [js/zluxServer.js](https://github.com/zowe/zlux-app-server/blob/master/js/zluxServer.js) file. This file accepts a JSON file that specifies most if not all parameters needed, but some other parameters can be provided via flags if desired. 
+For convenience, the App server and ZSS read from a JSON file with a common structure. ZSS reads this directly as a startup argument, while the ZLUX App Server as defined in the [zlux-server-framework](https://github.com/zowe/zlux-server-framework) repository accepts several parameters which are intended to be read from a JSON file through an implementer of the server, such the default provided in the [zlux-app-server](https://github.com/zowe/zlux-app-server) repository, namely the [lib/zluxServer.js](https://github.com/zowe/zlux-app-server/blob/master/lib/zluxServer.js) file. This file accepts a JSON file that specifies most if not all parameters needed, but some other parameters can be provided via flags if desired. 
 
 An example JSON file can be found within the [zlux-app-server](https://github.com/zowe/zlux-app-server), at [config/zluxserver.json](https://github.com/zowe/zlux-app-server/blob/master/config/zluxserver.json).
 
@@ -61,7 +61,6 @@ These directories dictate where the [Configuration Dataservice](https://github.c
 ```
 // All paths relative to zlux-app-server/js or zlux-app-server/bin
 // In real installations, these values will be configured during the install.
-  "rootDir":"../deploy",
   "productDir":"../deploy/product",
   "siteDir":"../deploy/site",
   "instanceDir":"../deploy/instance",
