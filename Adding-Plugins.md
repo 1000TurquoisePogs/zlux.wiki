@@ -1,9 +1,9 @@
 Plugins can be added or removed from the Zowe App Server, as well as upgraded. There are two ways to do these actions: By REST API or by filesystem. The instructions below assume you have administrative permissions either to access the correct REST APIs or to have the necessary permissions to update server directories & files.
 
-**NOTE: Plugins must be pre-built, and follow the [directory structure](https://github.com/zowe/zlux/wiki/ZLUX-App-filesystem-structure), and have all dependencies met to be successfully installed. Read the server logs if a plugin does not show up, but has been installed**
+**NOTE: Plugins must be [pre-built](https://github.com/zowe/zlux/wiki/Building-Plugins), and follow the [directory structure](https://github.com/zowe/zlux/wiki/ZLUX-App-filesystem-structure), and have all dependencies met to be successfully installed. Read the server log in `/zlux/zlux-app-server/log/nodeServer.log` if a plugin does not show in the Zowe desktop, but has been installed successfully.**
 
 # By filesystem
-The App server uses directories of JSON files, described [in the wiki](https://github.com/zowe/zlux/wiki/Configuration-for-ZLUX-App-Server-&-ZSS#deploy-configuration). One of which is the "plugins" folder, defaulting to `zlux-app-server/deploy/instance/ZLUX/plugins` which includes JSON files describing where to find a plugin. Adding or removing JSONs from this folder will add or remove plugins upon server restart.
+The App server uses directories of JSON files, described [in the wiki](https://github.com/zowe/zlux/wiki/Configuration-for-ZLUX-App-Server-&-ZSS#deploy-configuration). One of which is the `/plugins` folder, defaulting to `zlux-app-server/deploy/instance/ZLUX/plugins` which includes JSON files describing where to find a plugin. Adding or removing JSONs from this folder will add or remove plugins upon server restart (or you can use REST APIs & cluster mode to add or remove plugins without restarting).
 
 ## Adding
 To add a plugin, run the script `zlux-app-server/bin/install-app.sh` providing the location to a plugin folder.
@@ -11,7 +11,7 @@ For example,
 
 `./install-app.sh /home/john/zowe/sample-angular-app`
 
-This will generate a **locator JSON** which is a JSON file that states the plugin's ID, and its location on disk. For example, if we were to install the [sample angular-app](https://github.com/zowe/sample-angular-app) in the folder /home/john/zowe/sample-angular-app, then the JSON would be:
+This will generate a JSON file that states the plugin's ID and its location on disk. These JSON files tell the Desktop where to find apps. For example, if we were to install the [sample angular-app](https://github.com/zowe/sample-angular-app) in the folder /home/john/zowe/sample-angular-app, then the JSON would be:
 ```json
 {
   "identifier":"org.zowe.zlux.sample.angular", 
@@ -20,10 +20,10 @@ This will generate a **locator JSON** which is a JSON file that states the plugi
 ```
 
 ## Removing
-To remove a plugin, locate the server's plugin directory (default `zlux-app-server/deploy/instance/ZLUX/plugins`) and remove the locator JSON that is associated with that plugin
+To remove a plugin, locate the server's plugin directory (default `zlux-app-server/deploy/instance/ZLUX/plugins`) and remove the locator JSON that is associated with that plugin. Remove the plugin's content by deleting it from the file system if applicable. 
 
 ## Upgrading
-Currently, only one version of a plugin can exist per server. So, to upgrade, you either upgrade the plugin within the same pre-exisiting directory, or you alter the locator JSON to point to the new version.
+Currently, only one version of a plugin can exist per server. So, to upgrade, you either upgrade the plugin within its pre-existing directory by rebuilding it (with more up to date code), or you alter the locator JSON of that app to point to the content of the upgraded version.
 
 ### Modifying without server restart (Exercise to the reader)
 The server's reading of the locator JSONs and initializing of plugins only happens during bootstrapping at startup. However, in cluster mode the bootstrapping happens once per worker process. Therefore, it is possible to manage plugins without a server restart by killing & respawning all worker processes without killing the cluster master process. This is what the REST API does, internally. To do this without the REST API, it may be possible to script knowing the parent process ID, and running a kill command on all child processes of the App server cluster process.
