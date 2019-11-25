@@ -5,8 +5,8 @@ Plugins can be added or removed from the Zowe App Server, as well as upgraded. T
 # By filesystem
 The App server uses directories of JSON files, described [in the wiki](https://github.com/zowe/zlux/wiki/Configuration-for-ZLUX-App-Server-&-ZSS#deploy-configuration). One of which is the `/plugins` folder, defaulting to `zlux-app-server/deploy/instance/ZLUX/plugins` which includes JSON files describing where to find a plugin. Adding or removing JSONs from this folder will add or remove plugins upon server restart (or you can use REST APIs & cluster mode to add or remove plugins without restarting).
 
-## Adding
-To add a plugin, run the script `zlux-app-server/bin/install-app.sh` providing the location to a plugin folder.
+## Adding/Installing
+To add/install a plugin, run the script `zlux-app-server/bin/install-app.sh` providing the location to a plugin folder.
 For example, 
 
 `./install-app.sh /home/john/zowe/sample-angular-app`
