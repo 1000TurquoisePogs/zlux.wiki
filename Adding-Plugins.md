@@ -25,6 +25,9 @@ To remove a plugin, locate the server's plugin directory (default `zlux-app-serv
 ## Upgrading
 Currently, only one version of a plugin can exist per server. So, to upgrade, you either upgrade the plugin within the same pre-exisiting directory, or you alter the locator JSON to point to the new version.
 
+### Modifying without server restart (Exercise to the reader)
+The server's reading of the locator JSONs and initializing of plugins only happens during bootstrapping at startup. However, in cluster mode the bootstrapping happens once per worker process. Therefore, it is possible to manage plugins without a server restart by killing & respawning all worker processes without killing the cluster master process. This is what the REST API does, internally. To do this without the REST API, it may be possible to script knowing the parent process ID, and running a kill command on all child processes of the App server cluster process.
+
 # By REST API
 The server REST APIs allow plugin management without restarting the server - you can add, remove, and upgrade plugins in real-time. However, removal or upgrade must be done carefully as it can disrupt users of those plugins.
 
