@@ -1,0 +1,35 @@
+Plugins can be added or removed from the Zowe App Server, as well as upgraded. There are two ways to do these actions: By REST API or by filesystem. The instructions below assume you have administrative permissions either to access the correct REST APIs or to have the necessary permissions to update server directories & files.
+
+**NOTE: Plugins must be pre-built, and follow the [directory structure](https://github.com/zowe/zlux/wiki/ZLUX-App-filesystem-structure), and have all dependencies met to be successfully installed. Read the server logs if a plugin does not show up, but has been installed**
+
+# By filesystem
+The App server uses directories of JSON files, described [in the wiki](https://github.com/zowe/zlux/wiki/Configuration-for-ZLUX-App-Server-&-ZSS#deploy-configuration). One of which is the "plugins" folder, defaulting to `zlux-app-server/deploy/instance/ZLUX/plugins` which includes JSON files describing where to find a plugin. Adding or removing JSONs from this folder will add or remove plugins upon server restart.
+
+## Adding
+To add a plugin, run the script `zlux-app-server/bin/install-app.sh` providing the location to a plugin folder.
+For example, 
+
+`./install-app.sh /home/john/zowe/sample-angular-app`
+
+This will generate a **locator JSON** which is a JSON file that states the plugin's ID, and its location on disk. For example, if we were to install the [sample angular-app](https://github.com/zowe/sample-angular-app) in the folder /home/john/zowe/sample-angular-app, then the JSON would be:
+```json
+{
+  "identifier":"org.zowe.zlux.sample.angular", 
+  "location": "/home/john/zowe/sample-angular-app"
+}
+```
+
+## Removing
+To remove a plugin, locate the server's plugin directory (default `zlux-app-server/deploy/instance/ZLUX/plugins`) and remove the locator JSON that is associated with that plugin
+
+## Upgrading
+Currently, only one version of a plugin can exist per server. So, to upgrade, you either upgrade the plugin within the same pre-exisiting directory, or you alter the locator JSON to point to the new version.
+
+# By REST API
+The server REST APIs allow plugin management without restarting the server - you can add, remove, and upgrade plugins in real-time. However, removal or upgrade must be done carefully as it can disrupt users of those plugins.
+
+[This swagger file documents the REST API for plugin management](https://github.com/zowe/zlux-app-server/blob/master/doc/swagger/server-plugins-api.yaml)
+
+The API only works when RBAC is configured, and an RBAC-compatible security plugin is being used. 
+
+An example of this is [zss-auth](https://github.com/zowe/zss-auth), and use of RBAC with it is described [in the Zowe documentation](https://docs.zowe.org/stable/user-guide/mvd-configuration.html#enabling-rbac). Wiki also [here](https://github.com/zowe/zlux/wiki/Auth-Plugin-Configuration).
