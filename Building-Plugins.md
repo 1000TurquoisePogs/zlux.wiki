@@ -19,7 +19,7 @@ i.e.
 3. Run `npm run build` to build, which generates content within the `/lib` folder. Check for success.
 (optional) 4. Instead of run build, you can run `npm run start` to build the server code, except this will compile in real-time, and as long as you do not stop the script, it will compile your app code changes as you write to them.
 
-# Building server content (Javascript/.js files)
+# Building Javascript content (*.js files)
 1. Javascript is an interpreted language, unlike Typescript, and thus does not need to be built. For most cases, reloading the page should build new code changes. For Iframes or other JS-based apps, simply closing and opening them in Zowe should have new changes take effect.
 
 # Installing
