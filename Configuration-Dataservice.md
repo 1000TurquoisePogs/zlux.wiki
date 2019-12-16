@@ -195,9 +195,9 @@ A shortcut for the preceding method, and the preferred method when you are retri
 
 Some Dataservices within Plugins can take configuration that affects their behavior. This configuration is stored within the Configuration Dataservice structure, but is not accessible via the REST API.
 
-Within the deploy directory of a zLUX installation, each plugin may optionally have an _internal directory. An example of such a path would be:
+Within the instance configuration directory of a zLUX installation, each plugin may optionally have an _internal directory. An example of such a path would be:
 
-`deploy/instance/ZLUX/pluginStorage/<pluginName>/_internal`
+`~/.zowe/workspace/app-server/ZLUX/pluginStorage/<pluginName>/_internal`
 
 Within each _internal folder, the following folders may exist:
 * `services/<servicename>`: Configuration resources for the specific service
