@@ -62,7 +62,7 @@ Response example:
     "zss": {
       "success": true,
       "plugins": {
-        "org.zowe.zlux.auth.zosmf": {
+        "org.zowe.zlux.auth.zss": {
           "success": true
         }
       }
